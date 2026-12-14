@@ -1,0 +1,53 @@
+{
+ "commit": "2561ce899a2dd92322b92515f2688fd60bd21301",
+ "engine_sha256": "6939a346f4c0483f63d2d67ec2d28a6e13763500d2dca28d43bab869c429ca39",
+ "version": {
+  "abi": 1,
+  "commit": "2561ce899a2dd92322b92515f2688fd60bd21301",
+  "version": "0.1.0"
+ },
+ "files": {
+  "libcocsim.so": {
+   "sha256": "49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7",
+   "bytes": 3012184
+  },
+  "bin/cocbench": {
+   "sha256": "1f33704a8304c8672b7346ba59adc609c29fc811b1ba10a98fcc8b902f8e497b",
+   "bytes": 2146488
+  },
+  "bin/coceval": {
+   "sha256": "e96d7e8cd7ac9b445a974f3018247cd2252ef65951ba6d76b69ccb2fb22abeb8",
+   "bytes": 3610912
+  },
+  "bin/cocplan": {
+   "sha256": "b88750795fcc7927908f44733166cbf74ca5d4995857708a7caabbedcd96e59e",
+   "bytes": 3551816
+  },
+  "bin/cocsim": {
+   "sha256": "c2efda6713d70afc73eb2d2343a4dabf69da8397d2bb25c211d1d15c04ad2d74",
+   "bytes": 2234464
+  }
+ },
+ "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+ "image": "quay.io/pypa/manylinux2014_x86_64 + rustup 1.88.0 (build_lib.py's)",
+ "build_glibc": "ldd (GNU libc) 2.17",
+ "glibc_versions_needed": [
+  "GLIBC_2.2.5",
+  "GLIBC_2.3",
+  "GLIBC_2.3.4",
+  "GLIBC_2.12",
+  "GLIBC_2.14",
+  "GLIBC_2.16"
+ ],
+ "command": "cargo build --release --locked --lib --bins; strip --strip-debug libcocsim.so",
+ "cargo_cache_hit": true,
+ "seconds": {
+  "restore_cache": 1.1,
+  "cargo_build": 15.7
+ },
+ "cargo_tail": [
+  "Compiling cocsim v0.1.0 (/cocsim)",
+  "    Finished `release` profile [optimized] target(s) in 15.62s"
+ ],
+ "built_at": "2026-12-14T01:39:37Z"
+}

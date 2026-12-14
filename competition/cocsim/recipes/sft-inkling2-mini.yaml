@@ -1,0 +1,61 @@
+# cocsim SFT: Inkling-2-Mini, LoRA r16 on the text tower's attention, one GPU at EP1, on teacher attacks written as
+# cocsim answers (rows from `python -m competition.cocsim.sft rows`).
+# Built from examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml.
+# A row is a prompt and an answer. The prompt is the system turn (the menu's loadouts, one line each, and its
+# example), the scouted base and its 64 deploy spots: on the eval bases, 7,215-7,646 tokens with 8 of the teacher's
+# longest armies on the menu, 8,806-9,237 with 16. A teacher row's answer is the tally of what its actions spend, as
+# reasoning, and the answer (about 2,025 tokens at 48 actions), so 11,264 holds every warm-start row; Modal's `sft`
+# refuses rows whose report holds a longer one, which Halo would drop. Expert rounds train on the model's own answers
+# of up to 8,192 tokens, reasoning included, at rounds.PROMPT_TOKENS plus that cap: 18,368. On one H200 at EP1 a step
+# peaked at 102.5 GiB at 11,200 tokens and 136 GiB at 18,368, of 140.4 (December 12): an H200 or a B200, not an
+# 80 GB card. The adapter is folded into the release for serving and for RL with the streaming merge (about 20 GB):
+#   python scripts/after_training/merge_peft_adapters.py --streaming --adapter_dir /data/cocsim/sft-inkling2-mini \
+#     --output_dir /data/cocsim/sft-inkling2-mini-merged --base_revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+# Launch:
+#   CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+#     python scripts/training/sft.py competition/cocsim/recipes/sft-inkling2-mini.yaml
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (the rows `python -m competition.cocsim.sft rows` writes) ---
+dataset:
+- path/to/cocsim-sft.jsonl
+conversation_field: messages
+reasoning_effort_field: reasoning_effort  # each row's answer-mode effort (prompt.AnswerMode): "low" for think
+assistant_message_template: "<|message_model|>"
+test_size: 0.02
+dataset_num_proc: 8
+
+# --- Sequence (one conversation per row; a longer row is dropped, never cut) ---
+packing: false
+max_length: 11264
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 2.0
+seed: 0
+
+# --- Checkpointing & eval (adapters only; output on a large volume outside the repository) ---
+output_dir: /data/cocsim/sft-inkling2-mini
+save_steps: 25
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 25
+logging_steps: 1
+report_to: none

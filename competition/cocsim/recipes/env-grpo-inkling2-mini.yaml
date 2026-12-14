@@ -1,0 +1,83 @@
+# cocsim environmental GRPO: Inkling-2-Mini after SFT, LoRA r16 on the text tower's attention, one GPU at EP1, each
+# episode one plan for one scouted training base, graded by cocsim (the registered cocsim environment). The policy
+# reaches the vLLM server as an adapter (rollout_adapter_sync) over the merged SFT checkpoint the server serves.
+# DRAFT, never run: Halo refuses adapter sync on Mini until whitecircle/halo#407 is on this branch, with Halo 1.3.1
+# and its vLLM image (vllm-0.34.0rc1.dev1133-1.3.1). The server flags, memory and batch keys below are unmeasured;
+# offline GRPO (offline-grpo-inkling2-mini.yaml) is the route that runs today. Built from
+# examples/grpo/environmental/inkling2/vllm/inkling2-small-exam-qa-attention-lora-ep2.yaml.
+# Dataset: python -m competition.cocsim.rows --out /data/cocsim/env-rows.jsonl (the training split only).
+# Launch from the repository root, which registers the environment before the stock script runs:
+#   CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+#     python -m competition.cocsim.env_grpo competition/cocsim/recipes/env-grpo-inkling2-mini.yaml
+
+# --- Model (the merged SFT checkpoint, the directory the server serves) ---
+model_name_or_path: /data/cocsim/sft-inkling2-mini-merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Environment (reasoning_effort defaults to the class's "low", the level SFT and the eval use) ---
+environment_type: cocsim
+max_turns: 1
+environment_kwargs:
+  # Absolute, since every Ray actor opens it; the library must export cocsim_play. With the cocsim executable instead,
+  # which plays battle seed 0 alone, add battle_seeds: [0].
+  cocsim: /workspace/competition/cocsim/lib/libcocsim.so
+  # The loadout menu the prompts list (competition/cocsim/menu.py), absolute as well.
+  menu: /data/cocsim/menu.json
+
+# --- Rollout server (adapter sync) ---
+rollout_adapter_sync: true
+rollout_adapter_dir: /data/cocsim/adapters
+rollout_connection_timeout: 600.0
+request_timeout: 300.0
+rollout_actor_budget: 16
+max_concurrent_rollouts: 16
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 8192
+rollout_reasoning_end_token: "<|end_message|>"
+enable_prefetch: false
+
+# --- Dataset (a prompt and the base and sym context columns per row) ---
+dataset:
+- /data/cocsim/env-rows.jsonl
+context_fields: [base, sym]
+test_size: 0.01
+max_prompt_length: null
+
+# --- GRPO ---
+num_generations: 8
+beta: 0.0
+loss_type: dapo
+scale_rewards: batch
+
+# --- Training (a turn row is a 7,215-7,646-token prompt on an 8-army menu and an answer of up to 3,072 tokens) ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8  # one group of num_generations
+use_chunked_grpo_logprobs: true
+packed_microbatch_tokens: 10240
+max_train_row_tokens: 10240
+loss_forward_importance_weights: true
+num_train_epochs: 1.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 4
+seed: 0
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Output ---
+output_dir: /data/cocsim/env-grpo-inkling2-mini
+save_steps: 25
+save_total_limit: 3
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none

@@ -1,0 +1,70 @@
+# cocsim offline GRPO: Inkling-2-Mini after SFT, a fresh LoRA r16 on the text tower's attention, one GPU at EP1, on
+# groups of plans sampled by the Inkling 2 vLLM image and scored by cocsim. A run's LoRA starts fresh (only a resume of
+# the same run restores saved adapters), so each adapter is folded into the release with the streaming merge (packed
+# experts copied, attention rewritten: about 20 GB, the format the vLLM image serves), and a round samples, scores and
+# trains on that folder (competition/cocsim/rounds.py chains the rounds; modal_runs.py runs them on Modal):
+#   python scripts/after_training/merge_peft_adapters.py --streaming --adapter_dir /data/cocsim/sft-inkling2-mini \
+#     --output_dir /data/cocsim/sft-inkling2-mini-merged --base_revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+#   python -m competition.cocsim.grpo --model M --menu MENU --out R.jsonl requests --rows 64 --start 0
+#   python3 competition/cocsim/sample.py --serve M --requests R.jsonl --out S.jsonl --n 8  # in the vLLM image
+#   python -m competition.cocsim.grpo --model M --menu MENU --out G.jsonl groups --requests R.jsonl --samples S.jsonl \
+#     --cocsim competition/cocsim/lib/libcocsim.so
+# A row is a prompt (its 64 deploy spots included: on the eval bases, 7,215-7,646 tokens with 8 of the teacher's
+# longest armies on the menu, 8,806-9,237 with 16) and an answer of up to 8,192 tokens, reasoning included. An SFT
+# step on one H200 peaked at 136 GiB on a row of 18,368 tokens (December 12); this recipe's 18,432 has not been
+# measured: an H200 or a B200. max_prompt_length sits above every prompt, since a longer one would lose its system turn
+# to left-truncation.
+# Built from examples/grpo/offline/muse_spark/offline-grpo-muse-spark-open-ep8.yaml.
+# Launch:
+#   CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+#     python scripts/training/grpo/offline.py competition/cocsim/recipes/offline-grpo-inkling2-mini.yaml
+
+# --- Model (the merged SFT checkpoint) ---
+model_name_or_path: /data/cocsim/sft-inkling2-mini-merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (the groups `python -m competition.cocsim.grpo groups` writes) ---
+dataset:
+- path/to/cocsim-grpo.jsonl
+reasoning_effort_field: reasoning_effort
+
+# --- Offline GRPO ---
+loss_type: dapo
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+drop_degenerate_groups: true  # a group whose plans all score alike carries no advantage
+use_chunked_grpo_logprobs: true
+
+# --- Sequence ---
+max_prompt_length: 10240
+max_completion_length: 8192
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 2.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 4
+num_train_epochs: 1.0
+seed: 0
+
+# --- Checkpointing (adapters and optimizer state, so a crashed round resumes exactly; no eval split: each round's
+# model is scored on the suite's dev set by cocsim instead) ---
+output_dir: /data/cocsim/offline-grpo-inkling2-mini
+save_steps: 8
+save_total_limit: 2
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+remove_unused_columns: false
+dataloader_drop_last: true

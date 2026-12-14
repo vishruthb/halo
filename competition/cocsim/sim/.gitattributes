@@ -1,0 +1,3 @@
+# LF in every checkout, whatever core.autocrlf says (Git for Windows sets it to true): a clone then holds the bytes
+# engine_sha256 hashes and the Linux builds compile. Files git finds binary are left as they are.
+* text=auto eol=lf

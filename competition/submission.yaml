@@ -12,7 +12,7 @@
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
 # file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
+#
 schema: 1
 
 # ------------------------------------------------------------------------------------------------------------
@@ -23,23 +23,24 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-inkling"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+# OpenRouter served development baselines. Section 6 reports the use of both partner platforms.
+partner_tracks: ["modal", "openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Clashling Alpha teaches Inkling to plan and execute raids in Clash of Clans"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Clashling Alpha teaches Inkling to plan and execute raids in Clash of Clans. The model reads a Town Hall 18 scout report, chooses one of three armies and schedules troop deployments, hero abilities and spells. Our simulator executes the plan without further input. We used White Circle Halo to fine-tune Inkling-2-Mini on 1,701 examples. Across 14 test bases, Clashling Alpha produced 41 legal plans in 42 attempts. Base Inkling produced 10. The average strict score rose from 9.3% to 41.4%. After simulator corrections, Base Inkling scored 44.0% and Clashling Alpha scored 42.9%. We used different sampling temperatures (1.0 and 0.05), so training may explain only part of the gain."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,12 +55,18 @@ base_commit: ""
 # Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
+# Score the base model and the pinned adapter on the same 14 layouts with three sampling seeds.
+# Fresh simulation needs the separate client export.
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python -m competition.cocsim.reproduce --adapter vbharath/clashling-alpha --adapter-revision ea33d59a89f312e61f3ec161243bcaae5f0ada26"
+                    # The menu is the teacher pass's menu.json (fixr1-gated with its example attached, sha256
+                    # 9657f28fc47e30a4da68d5aae1c07de4bfbf08acd561aebd1dd1087e82ed5629), committed byte-identical
+                    # at competition/cocsim/menus/fixr1-gated.json (commit a43686d6).
+  config: "competition/cocsim/evalsets/th18-v2.json"  # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+                    # The timed runs were on H200s. An 80 GB H100 runs out of memory at batch 16 (see the timing above).
+  minutes: null     # The combined evaluation has no measured runtime.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +76,128 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "strict cocsim score on the th18-v2 heldout set: (100 x stars + destruction percent) / 400 per answer, an answer that breaks any rule scoring 0 (compare.py and evaluate.py, summary strict)"  # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "share of the 400-point maximum, 0 to 1, mean over bases"
+  baseline: 0.093   # headline number WITHOUT your change (base commit, or the base model)
+                    # Base thinkingmachines/Inkling-2-Mini at temperature 1.0 (evaluate.py's default), strict score,
+                    # heldout, menu fixr1-gated, cocsim 2561ce8, mean over sampling seeds 0, 1 and 2 (42 answers, 10
+                    # rule-clean), from /vol/cocsim/menu/pass3/cold/heldout-base-t1/base.json; the headline pairing,
+                    # fair/ in run.command. Paired difference, ours minus base: +0.320 [+0.248, +0.390]. Our first
+                    # model's pairing, an earlier stage, is in points: base 0.171 against 0.539 on 5fbcbc8, 0.099
+                    # against 0.348 re-graded on 2561ce8.
+  value: 0.414      # the same WITH it: the shipped model at temperature 0.05, strict, heldout, menu fixr1-gated,
+                    # cocsim 2561ce8, mean over sampling seeds 0, 1 and 2 (42 answers, 41 rule-clean), from
+                    # /vol/cocsim/menu/pass3/cold/heldout-t005/trained.json. The whole gain is rule-following: scored
+                    # as played (the clamped score), the base model's answers attack about as well, 0.440 against
+                    # 0.429 (points).
+  repeats: 3        # how many times you measured each side. At least 3.
+                    # Sampling seeds 0, 1 and 2 (--seed 0 1 2), one answer per base each, for both sides of the
+                    # headline (the two heldout evals above). Strict score by sampling seed 0, 1 and 2, the mean over
+                    # the 14 bases: ours 0.364, 0.481, 0.396; base 0.104, 0.066, 0.111.
+  seed: 0           # the seed of finetune.command: competition/cocsim/recipes/sft-inkling2-mini.yaml sets seed: 0,
+                    # which the shipped run's recipe.yaml keeps
+  conditions: "Suite th18-v2 (competition/cocsim/evalsets/th18-v2.json), set heldout: 14 published Town Hall 18 bases at symmetry 0, none of them used by the teacher's search, the army tournaments or training. Each answer is played by cocsim 2561ce8 (competition/cocsim/lib/libcocsim.so, sha256 49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7; 16 ms ticks, 62.5 a second, 11,250-tick battles) at the suite's battle seeds 0, 1 and 2. Menu fixr1-gated, digest e5f5374fb14d6c735bd235f8700804b7f8726229e29e813dbe0a26b7db3c7b85: 3 loadouts with no Clan Castle troops or spells, yeti (ground: 10 Super Yeti and a Wall Breaker, Wall Wrecker; Archer Queen, Barbarian King, Grand Warden, Royal Champion), drider (air: 14 Dragon Rider and a Minion, Air Troop Launcher; Archer Queen, Dragon Duke, Grand Warden, Minion Prince) and loondr (air: 19 Balloon, 8 Rocket Balloon, 6 Dragon Rider, a Super Dragon and a Minion, Air Troop Launcher; Barbarian King, Dragon Duke, Grand Warden, Minion Prince), each with its heroes' equipment and pets and its spells; no training row teaches drider. The model writes timed deploys of these at the base's 64 deploy spots, hero abilities and spell casts. The menu file with the prompt's example, as the teacher pass wrote it, has sha256 9657f28fc47e30a4da68d5aae1c07de4bfbf08acd561aebd1dd1087e82ed5629 and is committed byte for byte at competition/cocsim/menus/fixr1-gated.json. Sampling: transformers generate on one H200 (an 80 GB H100 runs out of memory at the first prefill with batches of 16), top_p 1.0, at most 8,192 new tokens including reasoning, batches of up to 16 rows (heldout's 14 rows are one batch a seed), answer mode think, the default before any result. Temperature: ours at 0.05, the setting the swap rule fixed at 02:48 UTC on Dec 14, before this model had any result (it had been chosen for our first model on the dev set, after both models' heldout results at 1.0, sampling seed 0, had been seen); the base model at 1.0, evaluate.py's default. The sampler refuses temperature 0, so near-greedy is 0.05. Sampling seeds 0, 1 and 2, one answer per base each, for both sides. Base and ours answer the same rows; their difference is a paired bootstrap over bases with rows matched by sampling seed and row, as compare.py computes it; compare.py pair computes the headline pairing, whose two temperatures compare.py run refuses to pair. Rows average within a base, bases weigh equally, 95% bootstrap interval over bases. Headline: the strict score, which gives an answer with any rule violation 0; the clamped (repaired) score, which plays what it can of a broken answer, and the protocol score, which zeroes only the violations the suite's protocol calls invalid, are reported points. The model was chosen on the dev set by a rule fixed before it had a result (points labelled swap rule). The simulator and the prompts read the client's data tables (not redistributed; sha256 c356e255d2b696136ddee8f2d877ae6b31620047ab6f4eaf433d33e35c756f3d)."  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  # The groups of points. (1) "swap rule": the dev selection eval that chose the shipped model, cocsim 2561ce8, 15
+  # dev bases, think, temperature 0.05, sampling seed 0, battle seeds 0, 1 and 2; baseline is our first model (its
+  # saved dev answers on menu tournament-fast1, re-graded on 2561ce8, nothing sampled again) and value the shipped model
+  # (menu fixr1-gated); the paired difference is the decision script's bootstrap over bases (10,000 draws, Random(0)).
+  # (2) "first model (earlier stage)": our first model, which does not ship. Each label names its sampling seeds: 0, 1
+  # and 2 (42 heldout answers a model) for both models at T 1.0 and ours at T 0.05; seed 0 alone (14 heldout or 15 dev
+  # answers) for the base model at T 0.05, plan mode and dev, and for every point that pairs with them (both at T 0.05
+  # uses ours at T 0.05 seed 0; the base model from T 1.0 to T 0.05 uses the base model at T 1.0 seed 0). One answer per
+  # base a seed, battle seeds 0, 1 and 2, menu tournament-fast1, cocsim 5fbcbc8 (lib sha256 caf05b75), from the eval
+  # result files of December 13 (heldout-base-t1-3seeds, heldout-t1-3seeds, heldout-t005-3seeds, heldout-t005,
+  # heldout-plan, dev-t005-h200; the three-seed runs' seed-0 answers are those of the seed-0 runs); the points labelled
+  # "re-graded on 2561ce8" replay the same saved answers on 2561ce8, nothing sampled again (per-base means,
+  # 10,000-draw bootstrap, Random(0)). baseline is base Inkling-2-Mini and
+  # value is our first model, except in the points from T 1.0 to T 0.05, where baseline is a model at 1.0 and value the
+  # same model at 0.05. Clamped score by sampling seed 0, 1 and 2 (compare.py, 5fbcbc8): base at T 1.0 0.556, 0.289,
+  # 0.433; ours at T 1.0 0.540, 0.498, 0.598; ours at T 0.05 0.607, 0.593, 0.650. Sampling seeds 1 and 2 of the base
+  # model at T 0.05, of plan mode and of dev were not run; for the first model they stay seed-0 points.
+  # (3) "shipped model, heldout": the headline, listed first. Base Inkling-2-Mini at T 1.0 (baseline) against the
+  # shipped model at T 0.05 (value), heldout, think, sampling seeds 0, 1 and 2 (42 answers a side), battle seeds 0, 1
+  # and 2, cocsim 2561ce8, menu fixr1-gated, from /vol/cocsim/menu/pass3/cold/heldout-base-t1/base.json and
+  # /vol/cocsim/menu/pass3/cold/heldout-t005/trained.json; paired differences by compare.py's bootstrap (10,000 draws,
+  # Random(0)). The whole gain is rule-following: scored as played (clamped score, reward, stars, destruction), the
+  # base model's answers attack about as well.
+  # The points labelled "real game" are the shipped model's own answer for our base, played twice in the game, against
+  # the plain drops of the same army.
+  # Scores are shares of 400, means over bases; a label's paired difference is the value minus the baseline with its
+  # 95% bootstrap interval over bases, rows matched by sampling seed and row.
+  points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: strict score, paired difference +0.320 [+0.248, +0.390]", baseline: 0.093, value: 0.414}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: clamped score (as played), paired difference -0.011 [-0.104, +0.073]", baseline: 0.440, value: 0.429}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: protocol score, paired difference +0.311 [+0.238, +0.384]", baseline: 0.102, value: 0.414}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: mean reward of 400 (as played), paired difference -4.5 [-41.6, +29.4]", baseline: 176.0, value: 171.5}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: stars (as played), paired difference -0.040 [-0.365, +0.270]", baseline: 1.159, value: 1.119}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: destruction percent (as played), paired difference -0.5 [-7.5, +6.2]", baseline: 60.1, value: 59.6}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: rule-clean answers, of 42; share paired difference +0.738 [+0.619, +0.857]", baseline: 10, value: 41}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: three-star share, percent of battles", baseline: 0.0, value: 0.0}
+    - {label: "shipped model, heldout (14 bases), think, sampling seeds 0-2, cocsim 2561ce8, menu fixr1-gated, base at T 1.0 (baseline) vs ours at T 0.05 (value), the headline pairing: answers cut at the 8,192-token cap, of 42", baseline: 1, value: 0}
+    - {label: "swap rule, dev (15 bases), think, T 0.05, sampling seed 0, cocsim 2561ce8, our first model re-graded (baseline) vs the shipped model (value): mean reward of 400, paired difference +36.3 [-4.7, +79.5]", baseline: 180.5, value: 216.8}
+    - {label: "swap rule, dev (15 bases), think, T 0.05, sampling seed 0, cocsim 2561ce8, our first model re-graded (baseline) vs the shipped model (value): strict score", baseline: 0.292, value: 0.542}
+    - {label: "swap rule, dev (15 bases), think, T 0.05, sampling seed 0, cocsim 2561ce8, our first model re-graded (baseline) vs the shipped model (value): rule-clean answers, of 15", baseline: 9, value: 15}
+    - {label: "swap rule, dev (15 bases), think, T 0.05, sampling seed 0, cocsim 2561ce8, our first model re-graded (baseline) vs the shipped model (value): stars", baseline: 1.156, value: 1.511}
+    - {label: "swap rule, dev (15 bases), think, T 0.05, sampling seed 0, cocsim 2561ce8, our first model re-graded (baseline) vs the shipped model (value): destruction percent", baseline: 64.9, value: 65.7}
+    - {label: "temperature check, written down before its result, dev (15 bases), think, cocsim 2561ce8, the shipped model at T 0.05, sampling seed 0 (baseline) vs at T 1.0, sampling seeds 0-2, 45 answers (value): mean reward of 400, paired by base -36.9 [-77.4, +3.6]; fails, T 0.05 stays", baseline: 216.8, value: 179.9}
+    - {label: "temperature check, written down before its result, dev (15 bases), think, cocsim 2561ce8, the shipped model at T 0.05, sampling seed 0 (baseline) vs at T 1.0, sampling seeds 0-2 (value): rule-clean answers per 15 (15 of 15 vs 21 of 45)", baseline: 15, value: 7.0}
+    - {label: "real game, our own base, castle-empty, army loondr: its plain drop, 2 plays, fc33 and fc34 (baseline; fc32, with an Ice Hound in place of the Super Dragon, is another army and left out) vs the shipped model's answer at T 0.05, 2 plays (value): stars; the pass set before the plays was 2.0", baseline: 1.5, value: 1.5}
+    - {label: "real game, our own base, castle-empty, army loondr: its plain drop, 2 plays, fc33 and fc34 (baseline) vs the shipped model's answer at T 0.05, 2 plays (value): destruction percent", baseline: 50, value: 49}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): strict score, paired difference +0.368 [+0.223, +0.511]", baseline: 0.171, value: 0.539}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): clamped score, paired difference +0.191 [+0.083, +0.298]", baseline: 0.426, value: 0.617}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): protocol score, paired difference +0.387 [+0.262, +0.511]", baseline: 0.191, value: 0.578}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): rule-clean answers, of 42", baseline: 11, value: 36}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): stars", baseline: 1.127, value: 1.698}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): destruction percent", baseline: 57.7, value: 76.9}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): three-star share, percent of battles", baseline: 10.3, value: 24.6}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05 (the headline pairing): answers cut at the 8,192-token cap, of 42", baseline: 1, value: 0}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: strict score, paired difference -0.006 [-0.119, +0.114]", baseline: 0.171, value: 0.166}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: clamped score, paired difference +0.119 [+0.026, +0.214]", baseline: 0.426, value: 0.545}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: protocol score, paired difference -0.009 [-0.128, +0.117]", baseline: 0.191, value: 0.182}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: rule-clean answers, of 42", baseline: 11, value: 11}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: stars", baseline: 1.127, value: 1.476}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: destruction percent", baseline: 57.7, value: 70.5}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: three-star share, percent of battles", baseline: 10.3, value: 16.7}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, both at T 1.0: answers cut at the 8,192-token cap, of 42", baseline: 1, value: 0}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: strict score, paired difference +0.519 [+0.343, +0.690]", baseline: 0.000, value: 0.519}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: clamped score, paired difference +0.369 [+0.141, +0.580]", baseline: 0.238, value: 0.607}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: protocol score, paired difference +0.563 [+0.406, +0.720]", baseline: 0.000, value: 0.563}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: rule-clean answers, of 14", baseline: 0, value: 12}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: stars", baseline: 0.643, value: 1.667}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: destruction percent", baseline: 31.0, value: 76.3}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: three-star share, percent of battles", baseline: 0.0, value: 23.8}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, both at T 0.05: answers cut at the 8,192-token cap, of 14", baseline: 8, value: 0}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, ours from T 1.0 (baseline) to T 0.05 (value): strict score, paired difference +0.374 [+0.216, +0.518]", baseline: 0.166, value: 0.539}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, ours from T 1.0 (baseline) to T 0.05 (value): clamped score, paired difference +0.071 [-0.044, +0.193]", baseline: 0.545, value: 0.617}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seeds 0-2, ours from T 1.0 (baseline) to T 0.05 (value): protocol score, paired difference +0.396 [+0.285, +0.517]", baseline: 0.182, value: 0.578}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, base model from T 1.0 (baseline) to T 0.05 (value): strict score, paired difference -0.223 [-0.435, -0.046]", baseline: 0.223, value: 0.000}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, base model from T 1.0 (baseline) to T 0.05 (value): clamped score, paired difference -0.318 [-0.533, -0.109]", baseline: 0.556, value: 0.238}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, think, sampling seed 0, base model from T 1.0 (baseline) to T 0.05 (value): protocol score, paired difference -0.223 [-0.435, -0.046]", baseline: 0.223, value: 0.000}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: strict score, paired difference -0.048 [-0.144, +0.000]", baseline: 0.048, value: 0.000}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: clamped score, paired difference -0.055 [-0.252, +0.156]", baseline: 0.274, value: 0.219}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: protocol score, paired difference -0.048 [-0.144, +0.000]", baseline: 0.048, value: 0.000}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: rule-clean answers, of 14", baseline: 1, value: 0}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: stars", baseline: 0.690, value: 0.571}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: destruction percent", baseline: 40.6, value: 30.5}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: three-star share, percent of battles", baseline: 0.0, value: 0.0}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: answers cut at the 8,192-token cap, of 14", baseline: 1, value: 1}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): heldout, plan, sampling seed 0, both at T 1.0: answers that are not one JSON object, of 14", baseline: 3, value: 6}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): dev (15 bases, where T 0.05 was chosen), think, sampling seed 0, both at T 0.05: strict score, paired difference +0.326 [+0.082, +0.555]", baseline: 0.054, value: 0.380}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): dev (15 bases, where T 0.05 was chosen), think, sampling seed 0, both at T 0.05: clamped score, paired difference +0.182 [-0.049, +0.406]", baseline: 0.366, value: 0.548}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): dev (15 bases, where T 0.05 was chosen), think, sampling seed 0, both at T 0.05: protocol score, paired difference +0.428 [+0.177, +0.654]", baseline: 0.054, value: 0.482}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): dev (15 bases, where T 0.05 was chosen), think, sampling seed 0, both at T 0.05: rule-clean answers, of 15", baseline: 1, value: 9}
+    - {label: "first model (earlier stage, not shipped; cocsim 5fbcbc8, menu tournament-fast1): dev (15 bases, where T 0.05 was chosen), think, sampling seed 0, both at T 0.05: answers cut at the 8,192-token cap, of 15", baseline: 5, value: 0}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05: strict score, paired difference +0.248 [+0.147, +0.355]", baseline: 0.099, value: 0.348}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05: clamped score, paired difference +0.118 [+0.018, +0.222]", baseline: 0.267, value: 0.385}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): heldout, think, sampling seeds 0-2, base at T 1.0 vs ours at T 0.05: stars, paired difference +0.317 [-0.024, +0.683]", baseline: 0.651, value: 0.968}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): heldout, think, sampling seeds 0-2, both at T 1.0: strict score, paired difference +0.006 [-0.080, +0.104]", baseline: 0.099, value: 0.106}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): heldout, think, sampling seeds 0-2, both at T 1.0: clamped score, paired difference +0.086 [-0.012, +0.191]", baseline: 0.267, value: 0.353}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): dev (15 bases), think, sampling seed 0, both at T 0.05: strict score, paired difference +0.256 [+0.073, +0.441]", baseline: 0.037, value: 0.292}
+    - {label: "first model (earlier stage, not shipped; menu tournament-fast1; its saved answers re-graded on cocsim 2561ce8): dev (15 bases), think, sampling seed 0, both at T 0.05: mean reward of 400", baseline: 122.7, value: 180.5}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +220,49 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  checkpoint: "https://huggingface.co/vbharath/clashling-alpha"
+  recipe: "competition/cocsim/recipes/sft-inkling2-mini.yaml"  # path of the Halo config you trained with
+                        # modal_runs.py sft trains on a copy of it, the run's work/recipe.yaml, with 1 epoch and 4
+                        # accumulation steps a GPU in place of the file's 2.0 and 16, and the rows and output folder
+                        # filled in; it keeps the file's test_size 0.02 and seed 0, so Halo holds out 2% of the rows, a
+                        # random split (35 of 1,736), and trains on the rest (1,701; 107 steps of 16 rows on 4 H200s).
+                        # Our first model was trained the same way by conduct. The shipped run's recipe.yaml is
+                        # The model package contains the original recipe.yaml from the training run.
+  command: "MODAL_PROFILE=workbench modal run --detach competition/cocsim/modal_runs.py::rows --teacher /vol/cocsim/menu/pass3/teacher-nodr.jsonl --menu /vol/cocsim/menu/pass3/menu.json --out /vol/cocsim/menu/pass3/cold/rows.jsonl --symmetries '0 1 2 3 4 5 6 7' && MODAL_PROFILE=workbench modal run --detach competition/cocsim/modal_runs.py::sft --work /vol/cocsim/menu/pass3/cold --rows /vol/cocsim/menu/pass3/cold/rows.jsonl --menu /vol/cocsim/menu/pass3/menu.json --epochs 1 --train-gpus 4 --split '' --dev-answers 0"  # the training command you ran. Its seed goes in result.seed.
+                        # The shipped model, in two launches from the harness checkout that ships lib 2561ce8 (the
+                        # rows step finished at 03:26 UTC on Dec 14, training started at 03:27 UTC). rows builds the
+                        # SFT rows at 8 symmetries from the teacher pass's records on cocsim 2561ce8 selected again
+                        # without drider (219 records: yeti 95, loondr 124): 1,736 rows on 139 bases, 6,782 to 7,542
+                        # tokens, rows sha256
+                        # 69e00dd27f45e8a0c427954b63c3633670b4a922ab60b914c8a0b5ce4dbe9246. sft runs Halo's torchrun --nproc_per_node=4
+                        # scripts/training/sft.py on the recipe with the rows, 1 epoch and 4 accumulation steps a GPU,
+                        # from the release (no --start), then scripts/after_training/merge_peft_adapters.py
+                        # --streaming; --split '' and --dev-answers 0 skip its own eval and dev score, so no step of it
+                        # reads a heldout figure. The rows launch read /vol/cocsim/menu/pass3/teacher-nodr.jsonl (219 records, sha256 97ab3abbc77e). No
+                        # expert round or GRPO followed. Our first model: MODAL_PROFILE=workbench modal run --detach
+                        # competition/cocsim/modal_runs.py::conduct --folder /vol/cocsim/menu/pass2 --wait
+                        # /vol/cocsim/menu/pass2/DONE --symmetries '0 1 2 3 4 5 6 7' --epochs 1 --train-gpus 4, whose
+                        # seed-0 compares scored the heldout set.
+  dataset: "https://huggingface.co/datasets/vbharath/clashbench-th18"
+                        # Every row carries numbers from the client's data tables as text: troop, spell, hero,
+                        # equipment, pet and siege machine stats in the system turn; building sizes and hit points,
+                        # defense attack stats (damage or dps, attack speed, range, splash, cone, targets) and
+                        # deploy-spot coordinates in the user turn. The dataset publishes the rows with those numbers
+                        # and keeps the table export itself private; its card says so.
+  dataset_code: "competition/cocsim/sft.py, competition/cocsim/generation/rebuild.py, competition/cocsim/sim/src/plan"
+                        # rebuild.py verifies assistant turns from frozen prompts and 219 selected records.
+                        # The original tournament, teacher and selection orchestration is not included.
+  generated_with: []  # models that generated the data, each as "<service>: <model>"
+                        # Teacher rows come from cocsim's search, not from a model, and the dataset has no expert-round
+                        # rows (the model's own answers), so no model generated any of it.
+  eval_command: "python -m competition.cocsim.reproduce --adapter vbharath/clashling-alpha --adapter-revision ea33d59a89f312e61f3ec161243bcaae5f0ada26"
+  eval_data: "competition/cocsim/evalsets/th18-v2.json"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+                        # The eval also reads the menu, the layouts under competition/cocsim/layouts/ and the client's
+                        # data tables. The data tables are not redistributed, and tables.read_suite refuses to run
+                        # unless the export it loads matches the suite's data_sha256, so neither this command nor
+                        # run.command runs from the public fork without them. The suite's real set names layouts that
+                        # are not in the public fork either; the heldout set does not read them.
+  post: "https://x.com/ayocheddie/status/2132384934161715329"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -121,8 +271,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "We used Modal CPU containers for the final army search ($20.48), the teacher pass ($8.67) and its smoke test ($0.13), from the run logs. We trained on four H200s for 1,299 seconds. The training and merge container ran for about 1.8 H200-hours. Each selection and held-out evaluation used one H200. These figures cover only part of the project. OpenRouter served earlier free-army development baselines on 15 layouts. It reported $0.01359 for first responses and $0.02260 for 55 responses with validator feedback. Six earlier calls for a different simulator cost $0.00578."
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -139,7 +289,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -150,17 +300,18 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on: ["https://goofygoblins.gg/api/bases/public (the published Town Hall 17 and 18 layouts under competition/cocsim/layouts/goofy_th17 and goofy_th18; each file names its page and publication date)", "https://huggingface.co/thinkingmachines/Inkling-2-Mini (the base model, at commit fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)", "The data tables of the Clash of Clans client (Supercell), game version 18.600.7, from which cocsim takes its numbers; not redistributed"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/vbharath/clashling-alpha"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/cocsim/evidence/scores.csv", "competition/cocsim/evidence/README.md", "competition/cocsim/evidence/assigned-dev.csv"]
+# Claude Opus 5.5 is the model the team's commits name; Codex with GPT-6 is carried over from the earlier draft.
+agents: [{name: "Codex", model: "GPT-6"},{name: "Claude Code", model: "Claude Opus 5.5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The adapter is vbharath/clashling-alpha, the dataset is vbharath/clashbench-th18 and the writeup is a static Hugging Face Space at vbharath/clashling-alpha. Checkpoint 107 has SHA-256 50e8d3a25ef21e70c8cf73ae68a002841b5f7674b445dc7605e87b917d3a18bf. The launcher runs the base at 1.0 and the adapter at 0.05 in sequence. We have no timing for the combined command. The 18.600.7 client table export is missing from the public package, so fresh battle evaluation requires a separate copy. The original tournament and teacher orchestration scripts are also absent. Offline checks verify the reported arithmetic and the SFT labels from frozen prompts. See competition/cocsim/evidence/README.md and competition/WRITEUP.md."
+limitations: "Every battle, in training and in the eval, is played in cocsim, not in the game. cocsim takes its numbers from the client's data tables; behaviour the tables do not state is a named rule in cocsim's src/rules.rs, and only part of it has been checked against the real game. The source digest for competition/cocsim/sim/ matches the build record for 2561ce8. The shipped build, cocsim 2561ce8, is 5fbcbc8 with the Ruin Witch and the Air Troop Launcher fixed; replayed at battle seeds 0 to 2 on 16 real battles with our first menu's armies, its error in destruction is 7.1 points on average against 21.4 for 5fbcbc8. Every real battle we replayed on it was on one base layout, our own, played on a private-server copy of the game client at the same version (18.600.7): plain drops of searched armies (19 plays, 13.3 points off on average, 0.7 points low), six different answers of our first model (13 battles, 5.8 points off), one searched teacher plan played twice and the shipped model's own answer played twice (4 and 9 points low). It is unreliable for air and hybrid armies that lean on heroes: one Dragon Rider army 30 points low, for three causes we traced and did not fix, and three others 15 to 25 points high (the drider army, an Electro Titan army and a Baby and Electro Dragon army). It put the teacher's searched yeti plan for our base 32 and 35 points too high: that plan won 1 star in both real plays, against 2 stars in both for the plain drop of the same army. Separate work auditing every unit, equipment and pet mechanic and fixing hero behaviour is still under way; nothing from it ships. Before 2561ce8, the build it fixes, 5fbcbc8, had added six fixes found in the real game to the integration build 8f5277f: on 11 real battles with a unit timeline and a known defence setup, replayed at seeds 0 to 2, it matched the game's stars in 30 of 33 replays against 24 for 8f5277f and missed the destruction by 4.18 points on average against 6.36. The dev gain that chose the shipped model over our first, +36.3 of 400 with a 95% interval of [-4.7, +79.5] on 15 bases, includes 0, and the two models chose from different menus. At temperature 0.05 it mostly writes one template: every unit dropped at one deploy spot at tick 0 and every spell cast at tick 0, on one point in all but one, in 14 of its 15 dev answers and 38 of its 42 heldout answers, unlike the teacher plans it learned from and unlike any heldout answer of the base model. At temperature 1.0 its dev plans vary but score lower (179.9 against 216.8 of 400) and fewer are rule-clean (21 of 45). Its own answer for our base, played twice in the real game, averaged 1.5 stars and 49%, short of the 2.0 stars set as a pass before the plays and no better than the 1.5 stars and 50% of the two plain drops of the same army (a third plain drop fielded an Ice Hound in place of the Super Dragon and is left out). The answer puts 24 actions at tick 0, which taps cannot land in one tick: in the game the troops landed in ticks 0 to 18 (the Super Dragon and the Minion at about 90 to 120, after a retried tap), the siege machine and all 8 spells at about ticks 133 to 184, 2 to 3 seconds after the first drop, and the four hero abilities on time. The taught armies leave the attacking Clan Castle empty, as the real plays did; the defending castle keeps its troops. One menu of three loadouts serves every base, the model is taught two of them (yeti and loondr; drider is listed and untaught), and it cannot field another army. Real battles calibrate the simulator and decide which searched armies are taught; they never train or score the model. On heldout the shipped model's whole lead over the base model is rule-following: scored as played, the base model's answers attack about as well (clamped score 0.440 against 0.429, -0.011 [-0.104, +0.073]; mean reward 176.0 against 171.5; stars 1.159 against 1.119). Ours has the higher strict score on all 14 heldout bases, but its clamped score is higher on 8 and lower on 6; no heldout battle of either model reached 3 stars. None of our 42 heldout answers was cut at the token cap; 1 of the base model's was. The shift and real sets were not scored for the shipped model."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "thinkingmachines/Inkling-2-Mini", model_revision: "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

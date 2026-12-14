@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "nulls-slot1",
+  "split": "real",
+  "group": "nulls-slot1",
+  "objects": 467,
+  "walls": 325,
+  "missing_vs_full_th18": {},
+  "not_in_this_client": [
+   "hero-banner",
+   "squad-barracks"
+  ],
+  "unplaced_in_editor": "none (the editor's inventory bar was empty), so anything in missing_vs_full_th18 is placed but was not read",
+  "modes_null": [
+   "archer-tower@1,40",
+   "archer-tower@4,17",
+   "mortar@11,12",
+   "mortar@29,5",
+   "mortar@36,12",
+   "spell-tower@12,27",
+   "spell-tower@16,28",
+   "town-hall@10,30"
+  ],
+  "levels_null": [
+   "archer-tower@1,40",
+   "b-o-b-s-hut@41,33",
+   "bomb@7,35",
+   "crafting-station@19,22",
+   "dark-elixir-drill@29,36",
+   "gold-storage@38,22",
+   "helper-hut@36,37",
+   "spring-trap@14,28",
+   "spring-trap@7,21",
+   "spring-trap@8,38"
+  ]
+ },
+ {
+  "slug": "nulls-slot2",
+  "split": "real",
+  "group": "nulls-slot2",
+  "objects": 467,
+  "walls": 325,
+  "missing_vs_full_th18": {},
+  "not_in_this_client": [
+   "hero-banner",
+   "squad-barracks"
+  ],
+  "unplaced_in_editor": "none (the editor's inventory bar was empty), so anything in missing_vs_full_th18 is placed but was not read",
+  "modes_null": [
+   "archer-tower@27,35",
+   "archer-tower@30,31",
+   "mortar@23,29",
+   "mortar@31,27",
+   "mortar@6,19",
+   "spell-tower@10,32",
+   "spell-tower@32,10",
+   "town-hall@12,12"
+  ],
+  "levels_null": [
+   "b-o-b-s-hut@27,31",
+   "builder-s-hut@24,20",
+   "crafting-station@21,22",
+   "elixir-collector@5,10",
+   "firespitter@14,36",
+   "helper-hut@0,36",
+   "spring-trap@37,34"
+  ]
+ },
+ {
+  "slug": "nulls-slot3",
+  "split": "real",
+  "group": "nulls-slot3",
+  "objects": 467,
+  "walls": 325,
+  "missing_vs_full_th18": {},
+  "not_in_this_client": [
+   "hero-banner",
+   "squad-barracks"
+  ],
+  "unplaced_in_editor": "none (the editor's inventory bar was empty), so anything in missing_vs_full_th18 is placed but was not read",
+  "modes_null": [
+   "archer-tower@22,13",
+   "archer-tower@7,31",
+   "mortar@18,35",
+   "mortar@29,8",
+   "mortar@34,16",
+   "spell-tower@15,16",
+   "spell-tower@30,30",
+   "town-hall@11,12"
+  ],
+  "levels_null": [
+   "b-o-b-s-hut@27,16",
+   "crafting-station@19,23",
+   "helper-hut@38,6",
+   "spring-trap@28,36",
+   "spring-trap@33,9",
+   "spring-trap@35,33",
+   "spring-trap@35,34"
+  ]
+ }
+]

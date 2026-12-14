@@ -1,0 +1,613 @@
+{
+ "format": 1,
+ "name": "fixr1-gated",
+ "placeholder": false,
+ "export_sha256": "c356e255d2b696136ddee8f2d877ae6b31620047ab6f4eaf433d33e35c756f3d",
+ "cocsim_sha256": "49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7",
+ "searched_on": [
+  "goofy_th17/0A8SFq3ChR.json",
+  "goofy_th17/17201rqx5G.json",
+  "goofy_th17/17cuCi8Fip.json",
+  "goofy_th17/1bDHHs0Cql.json",
+  "goofy_th17/1ic1qjiD5h.json",
+  "goofy_th17/2BJ2ILm0Dx.json",
+  "goofy_th17/3FjSker0d0.json",
+  "goofy_th17/5DBSAFwfGx.json",
+  "goofy_th17/5udBYquZuN.json",
+  "goofy_th17/5wlm17DarJ.json",
+  "goofy_th17/6UPb10eb0p.json",
+  "goofy_th17/87YAaIbluN.json",
+  "goofy_th17/8tCOrLjghi.json",
+  "goofy_th17/A3j0xmrGVu.json",
+  "goofy_th17/BL9YL7fHW0.json",
+  "goofy_th17/BXbLBi03lp.json",
+  "goofy_th17/Cfs2zXPlfo.json",
+  "goofy_th17/DLiWygRSoX.json",
+  "goofy_th17/E6ih6RMEay.json",
+  "goofy_th17/EGBwmaZ4Eu.json",
+  "goofy_th17/JACowBgmo9.json",
+  "goofy_th17/JCmRvfQh9p.json",
+  "goofy_th17/JlPapqzRH3.json",
+  "goofy_th17/KBlvdYnhRQ.json",
+  "goofy_th17/KeE7BrFuyA.json",
+  "goofy_th17/N2e6f6ts8Z.json",
+  "goofy_th17/N5D76MYgUt.json",
+  "goofy_th17/OcfjhJV2DJ.json",
+  "goofy_th17/Q5Jn2zWpPD.json",
+  "goofy_th17/Q6mb9Fa5b6.json",
+  "goofy_th17/QjOGaxvz8F.json",
+  "goofy_th17/RF3ImJa7Hi.json",
+  "goofy_th17/RMYAUn2lgc.json",
+  "goofy_th17/RPoosp1FQh.json",
+  "goofy_th17/RrUL5q3kPz.json",
+  "goofy_th17/SuilxMh1vC.json",
+  "goofy_th17/T7X2ocPhm2.json",
+  "goofy_th17/VTHI1QpDvh.json",
+  "goofy_th17/Vh6f4x13Wc.json",
+  "goofy_th17/Vv2nMtcLmR.json",
+  "goofy_th17/WmY12c0FG5.json",
+  "goofy_th17/X2DbuYKf76.json",
+  "goofy_th17/YEzfwm9up3.json",
+  "goofy_th17/ZLLZtpsPdI.json",
+  "goofy_th17/aAjTi3kxnO.json",
+  "goofy_th17/auNbIq620L.json",
+  "goofy_th17/bq5Hr1o9hl.json",
+  "goofy_th17/c7rkbmWGOF.json",
+  "goofy_th17/eB8ropCd7M.json",
+  "goofy_th17/eGH4TGaxPr.json",
+  "goofy_th17/ey2HiJiOZb.json",
+  "goofy_th17/fauQDJK5oX.json",
+  "goofy_th17/gNAnaZA8sa.json",
+  "goofy_th17/gZS7Evfn00.json",
+  "goofy_th17/hMC0jJO3K0.json",
+  "goofy_th17/hbpOAK3ZLv.json",
+  "goofy_th17/iBWXwajwNW.json",
+  "goofy_th17/iJqPOCjq36.json",
+  "goofy_th17/j4TEE440ul.json",
+  "goofy_th17/lTecCeUMFo.json",
+  "goofy_th17/mTa72tXcPm.json",
+  "goofy_th17/nuj1kwONqG.json",
+  "goofy_th17/q53G3nYhFn.json",
+  "goofy_th17/sA5OV63iMu.json",
+  "goofy_th17/uuZkp5V9hg.json",
+  "goofy_th17/xN2aaOsL32.json",
+  "goofy_th17/xWEn5gB5vJ.json",
+  "goofy_th17/xaK3svRZLn.json",
+  "goofy_th17/xvi4RcSkfF.json",
+  "goofy_th17/yEBakAXNBP.json",
+  "goofy_th17/z3W51szqRc.json",
+  "goofy_th18/0GsbZcd114.json",
+  "goofy_th18/0wHqMavtp5.json",
+  "goofy_th18/27zeh6Py0o.json",
+  "goofy_th18/2rH0QS84Ij.json",
+  "goofy_th18/3W0v0g8WWZ.json",
+  "goofy_th18/3X0dCRIwNb.json",
+  "goofy_th18/4X4n28FPGz.json",
+  "goofy_th18/65dxQ0KdYl.json",
+  "goofy_th18/6nbhgHZsMn.json",
+  "goofy_th18/6sSCQ9xSzf.json",
+  "goofy_th18/AOfuR25Xak.json",
+  "goofy_th18/B6os9m6uoo.json",
+  "goofy_th18/C318RVfLrj.json",
+  "goofy_th18/C9bdvef3R6.json",
+  "goofy_th18/CXSqnE6MCU.json",
+  "goofy_th18/GHhAQfippd.json",
+  "goofy_th18/GJIT0792Pq.json",
+  "goofy_th18/GLHvSuuYnk.json",
+  "goofy_th18/HFsanCX7DD.json",
+  "goofy_th18/HOKgT88mgb.json",
+  "goofy_th18/Ihbyj5M5wT.json",
+  "goofy_th18/InhmaHUUb5.json",
+  "goofy_th18/JcNxBVpLtC.json",
+  "goofy_th18/LQZROyMjq0.json",
+  "goofy_th18/NEZYrNi2vM.json",
+  "goofy_th18/OfR4pynWVk.json",
+  "goofy_th18/QPcZhuF1lV.json",
+  "goofy_th18/QQmegYhhXZ.json",
+  "goofy_th18/QhYc9rObGF.json",
+  "goofy_th18/S0ffzvmVQi.json",
+  "goofy_th18/ThTmcObMZr.json",
+  "goofy_th18/U0w7DpULU1.json",
+  "goofy_th18/XJOhrlbU3s.json",
+  "goofy_th18/YJkyglofbe.json",
+  "goofy_th18/YLo3yD3AV0.json",
+  "goofy_th18/YuKsO40iZX.json",
+  "goofy_th18/asCx3KoOZb.json",
+  "goofy_th18/azcIinYrO9.json",
+  "goofy_th18/bdRUoGpfHP.json",
+  "goofy_th18/cL7nInA0YK.json",
+  "goofy_th18/dNLZM8XlCu.json",
+  "goofy_th18/datvx3R2P6.json",
+  "goofy_th18/dxM3AJea9T.json",
+  "goofy_th18/e5rmLOF25Y.json",
+  "goofy_th18/fGTPx5wtCW.json",
+  "goofy_th18/gUeCsGv8J9.json",
+  "goofy_th18/gtutox9rlZ.json",
+  "goofy_th18/hL0D5ajCe6.json",
+  "goofy_th18/hZTwthbVoL.json",
+  "goofy_th18/hz637OleW3.json",
+  "goofy_th18/jVbfQhq705.json",
+  "goofy_th18/jwSlPnK5T4.json",
+  "goofy_th18/lPAHmVbY5c.json",
+  "goofy_th18/mCG8AVKE7k.json",
+  "goofy_th18/mi6MJ5nRJc.json",
+  "goofy_th18/mySDVioGI6.json",
+  "goofy_th18/ngoBdesaZf.json",
+  "goofy_th18/o30cbh3UeC.json",
+  "goofy_th18/oJmuqv3Se3.json",
+  "goofy_th18/p8AndzSAbX.json",
+  "goofy_th18/rbxtliDiiS.json",
+  "goofy_th18/tiSGuvMKLM.json",
+  "goofy_th18/uDkklO3xEL.json",
+  "goofy_th18/xU3bu7qWL1.json",
+  "goofy_th18/xY3wVy6iwr.json",
+  "goofy_th18/xmEyYH6CEz.json",
+  "goofy_th18/y4aJIhchKS.json",
+  "goofy_th18/yB0NPTS3sZ.json",
+  "goofy_th18/yTJKODlejj.json"
+ ],
+ "loadouts": [
+  {
+   "id": "yeti",
+   "army": {
+    "heroes": [
+     {
+      "equipment": [
+       "Magic Mirror",
+       "Monolith Arrow"
+      ],
+      "name": "Archer Queen",
+      "pet": "Frosty"
+     },
+     {
+      "equipment": [
+       "Snake Bracelet",
+       "Stick Horse"
+      ],
+      "name": "Barbarian King",
+      "pet": "Spirit Fox"
+     },
+     {
+      "equipment": [
+       "Eternal Tome",
+       "Lavaloon Puppet"
+      ],
+      "mode": "ground",
+      "name": "Grand Warden",
+      "pet": "Angry Jelly"
+     },
+     {
+      "equipment": [
+       "Electro Boots",
+       "Rocket Spear"
+      ],
+      "name": "Royal Champion",
+      "pet": "Phoenix"
+     }
+    ],
+    "siege": "Wall Wrecker",
+    "spells": {
+     "Ice Block": 1,
+     "Lightning": 8,
+     "Rage": 1
+    },
+    "troops": {
+     "Super Yeti": 10,
+     "Wall Breaker": 1
+    }
+   },
+   "stats": {
+    "composite": 259.937,
+    "searched": 311.883,
+    "three_star": 0.308,
+    "expected": 323.041,
+    "one_spot": 219.938,
+    "one_spot_best": 282.775,
+    "random": 196.044,
+    "best_side": 62.475,
+    "seed_spread": null,
+    "base_sd": 64.5,
+    "bases": 40,
+    "tasks_ok": 40,
+    "air_share": 0.0,
+    "label": "ground, Wall Wrecker, Archer Queen/Barbarian King/Grand Warden/Royal Champion: composite 259.9 (searched 311.9, one-spot 219.9, random 196.0), three-star 31% on 40 bases",
+    "family": "ground",
+    "siege": "Wall Wrecker",
+    "heroes": [
+     "Archer Queen",
+     "Barbarian King",
+     "Grand Warden",
+     "Royal Champion"
+    ],
+    "cluster": "ground|Wall Wrecker|Archer Queen,Barbarian King,Grand Warden,Royal Champion",
+    "origin": "open search (cocplan --loadout search) on goofy_th18/dNLZM8XlCu, seed 1; housing filled by fill_housing: {\"cc_troops\": {\"Wall Breaker\": 10}, \"troops\": {\"Wall Breaker\": 1}}",
+    "candidate": "open-033",
+    "stage": "final",
+    "build": "49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7",
+    "rev": "2561ce899a2dd92322b92515f2688fd60bd21301",
+    "gaps": []
+   }
+  },
+  {
+   "id": "drider",
+   "army": {
+    "heroes": [
+     {
+      "equipment": [
+       "Magic Mirror",
+       "Monolith Arrow"
+      ],
+      "name": "Archer Queen",
+      "pet": "Phoenix"
+     },
+     {
+      "equipment": [
+       "Fire Heart",
+       "Flame Blower"
+      ],
+      "name": "Dragon Duke",
+      "pet": "Sneezy"
+     },
+     {
+      "equipment": [
+       "Eternal Tome",
+       "Lavaloon Puppet"
+      ],
+      "mode": "air",
+      "name": "Grand Warden",
+      "pet": "Poison Lizard"
+     },
+     {
+      "equipment": [
+       "Dark Crown",
+       "Meteor Staff"
+      ],
+      "name": "Minion Prince",
+      "pet": "Crow"
+     }
+    ],
+    "siege": "Air Troop Launcher",
+    "spells": {
+     "Healing": 1,
+     "Lightning": 7,
+     "Rage": 1
+    },
+    "troops": {
+     "Dragon Rider": 14,
+     "Minion": 1
+    }
+   },
+   "stats": {
+    "composite": 255.945,
+    "searched": 328.608,
+    "three_star": 0.517,
+    "expected": 343.835,
+    "one_spot": 190.4,
+    "one_spot_best": 244.925,
+    "random": 176.162,
+    "best_side": 19.8,
+    "seed_spread": null,
+    "base_sd": 77.174,
+    "bases": 40,
+    "tasks_ok": 40,
+    "air_share": 1.0,
+    "label": "air, Air Troop Launcher, Archer Queen/Dragon Duke/Grand Warden/Minion Prince: composite 255.9 (searched 328.6, one-spot 190.4, random 176.2), three-star 52% on 40 bases",
+    "family": "air",
+    "siege": "Air Troop Launcher",
+    "heroes": [
+     "Archer Queen",
+     "Dragon Duke",
+     "Grand Warden",
+     "Minion Prince"
+    ],
+    "cluster": "air|Air Troop Launcher|Archer Queen,Dragon Duke,Grand Warden,Minion Prince",
+    "origin": "draw-air-025 troops Dragon Rider:14 (seeded draw, seed 20261213), loadout searched on goofy_th17/Q6mb9Fa5b6; housing filled by fill_housing: {\"cc_troops\": {\"Minion\": 2}, \"troops\": {\"Minion\": 1}}",
+    "candidate": "draw-air-025",
+    "stage": "final",
+    "build": "49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7",
+    "rev": "2561ce899a2dd92322b92515f2688fd60bd21301",
+    "gaps": [
+     "cc_troops take 54 of 55 housing"
+    ]
+   }
+  },
+  {
+   "id": "loondr",
+   "army": {
+    "heroes": [
+     {
+      "equipment": [
+       "Snake Bracelet",
+       "Stick Horse"
+      ],
+      "name": "Barbarian King",
+      "pet": "LASSI"
+     },
+     {
+      "equipment": [
+       "ElectroAttack",
+       "Fire Heart"
+      ],
+      "name": "Dragon Duke",
+      "pet": "Sneezy"
+     },
+     {
+      "equipment": [
+       "Eternal Tome",
+       "Lavaloon Puppet"
+      ],
+      "mode": "air",
+      "name": "Grand Warden",
+      "pet": "Angry Jelly"
+     },
+     {
+      "equipment": [
+       "Dark Crown",
+       "Meteor Staff"
+      ],
+      "name": "Minion Prince",
+      "pet": "Crow"
+     }
+    ],
+    "siege": "Air Troop Launcher",
+    "spells": {
+     "Freeze": 3,
+     "Lightning": 2,
+     "Rage": 3
+    },
+    "troops": {
+     "Balloon": 19,
+     "Dragon Rider": 6,
+     "Rocket Balloon": 8,
+     "Super Dragon": 1,
+     "Minion": 1
+    }
+   },
+   "stats": {
+    "composite": 261.282,
+    "searched": 339.208,
+    "three_star": 0.558,
+    "expected": 345.578,
+    "one_spot": 199.831,
+    "one_spot_best": 270.075,
+    "random": 166.881,
+    "best_side": 25.05,
+    "seed_spread": null,
+    "base_sd": 70.015,
+    "bases": 40,
+    "tasks_ok": 40,
+    "air_share": 1.0,
+    "label": "air, Air Troop Launcher, Barbarian King/Dragon Duke/Grand Warden/Minion Prince: composite 261.3 (searched 339.2, one-spot 199.8, random 166.9), three-star 56% on 40 bases",
+    "family": "air",
+    "siege": "Air Troop Launcher",
+    "heroes": [
+     "Barbarian King",
+     "Dragon Duke",
+     "Grand Warden",
+     "Minion Prince"
+    ],
+    "cluster": "air|Air Troop Launcher|Barbarian King,Dragon Duke,Grand Warden,Minion Prince",
+    "origin": "draw-air-010 troops Balloon:19,Dragon Rider:6,Rocket Balloon:8,Super Dragon:1 (seeded draw, seed 20261213), loadout searched on goofy_th17/ZLLZtpsPdI; housing filled by fill_housing: {\"cc_troops\": {\"Balloon\": 1}, \"spells\": {\"Freeze\": 1, \"Rage\": 1}, \"troops\": {\"Minion\": 1}}",
+    "candidate": "draw-air-010",
+    "stage": "final",
+    "build": "49622c2027aa2c97148afd13ddf599a5883038e52b7ea3f1b5ebc573fabef7e7",
+    "rev": "2561ce899a2dd92322b92515f2688fd60bd21301",
+    "gaps": [
+     "troops take 351 of 352 housing"
+    ]
+   }
+  }
+ ],
+ "example": {
+  "base": "goofy_th18/YuKsO40iZX.json",
+  "sym": 0,
+  "answer": {
+   "loadout": "loondr",
+   "actions": [
+    {
+     "count": 11,
+     "spot": 42,
+     "tick": 0,
+     "troop": "Balloon",
+     "type": "deploy"
+    },
+    {
+     "hero": "Barbarian King",
+     "spot": 39,
+     "tick": 1,
+     "type": "deploy_hero"
+    },
+    {
+     "hero": "Barbarian King",
+     "tick": 1,
+     "type": "ability",
+     "when": {
+      "percent_at_least": 85
+     }
+    },
+    {
+     "count": 2,
+     "spot": 46,
+     "tick": 13,
+     "troop": "Dragon Rider",
+     "type": "deploy"
+    },
+    {
+     "count": 3,
+     "spot": 41,
+     "tick": 14,
+     "troop": "Rocket Balloon",
+     "type": "deploy"
+    },
+    {
+     "count": 1,
+     "spot": 37,
+     "tick": 23,
+     "troop": "Super Dragon",
+     "type": "deploy"
+    },
+    {
+     "count": 2,
+     "spot": 38,
+     "tick": 44,
+     "troop": "Dragon Rider",
+     "type": "deploy"
+    },
+    {
+     "count": 1,
+     "spot": 52,
+     "tick": 85,
+     "troop": "Minion",
+     "type": "deploy"
+    },
+    {
+     "spell": "Freeze",
+     "tick": 112,
+     "type": "cast",
+     "x": 6.25,
+     "y": 17.25
+    },
+    {
+     "count": 2,
+     "spot": 43,
+     "tick": 117,
+     "troop": "Dragon Rider",
+     "type": "deploy"
+    },
+    {
+     "count": 4,
+     "spot": 45,
+     "tick": 147,
+     "troop": "Balloon",
+     "type": "deploy"
+    },
+    {
+     "count": 2,
+     "spot": 36,
+     "tick": 153,
+     "troop": "Rocket Balloon",
+     "type": "deploy"
+    },
+    {
+     "spot": 44,
+     "tick": 170,
+     "type": "deploy_siege"
+    },
+    {
+     "count": 3,
+     "spot": 43,
+     "tick": 188,
+     "troop": "Rocket Balloon",
+     "type": "deploy"
+    },
+    {
+     "hero": "Grand Warden",
+     "spot": 42,
+     "tick": 192,
+     "type": "deploy_hero"
+    },
+    {
+     "hero": "Grand Warden",
+     "tick": 192,
+     "type": "ability",
+     "when": {
+      "percent_at_least": 30
+     }
+    },
+    {
+     "hero": "Dragon Duke",
+     "spot": 51,
+     "tick": 251,
+     "type": "deploy_hero"
+    },
+    {
+     "hero": "Dragon Duke",
+     "tick": 251,
+     "type": "ability",
+     "when": {
+      "hp_below_pct": 56
+     }
+    },
+    {
+     "count": 4,
+     "spot": 49,
+     "tick": 278,
+     "troop": "Balloon",
+     "type": "deploy"
+    },
+    {
+     "spell": "Rage",
+     "tick": 486,
+     "type": "cast",
+     "x": 4.75,
+     "y": 22.25
+    },
+    {
+     "spell": "Freeze",
+     "tick": 580,
+     "type": "cast",
+     "x": 14.25,
+     "y": 11.75
+    },
+    {
+     "hero": "Minion Prince",
+     "spot": 46,
+     "tick": 698,
+     "type": "deploy_hero"
+    },
+    {
+     "hero": "Minion Prince",
+     "tick": 698,
+     "type": "ability",
+     "when": {
+      "army_hp_below_pct": 77
+     }
+    },
+    {
+     "spell": "Rage",
+     "tick": 1194,
+     "type": "cast",
+     "x": 27.25,
+     "y": 27.25
+    },
+    {
+     "spell": "Freeze",
+     "tick": 1464,
+     "type": "cast",
+     "x": 35.25,
+     "y": 19.75
+    },
+    {
+     "spell": "Lightning",
+     "tick": 1596,
+     "type": "cast",
+     "x": 15.25,
+     "y": 1.75
+    },
+    {
+     "spell": "Rage",
+     "tick": 1864,
+     "type": "cast",
+     "x": 40.75,
+     "y": 39.25
+    },
+    {
+     "spell": "Lightning",
+     "tick": 1889,
+     "type": "cast",
+     "x": 23.25,
+     "y": 25.25
+    },
+    {
+     "tick": 3321,
+     "type": "open_siege"
+    }
+   ]
+  },
+  "source": {
+   "teacher": "teacher.jsonl",
+   "sha256": "037636dfd505d611508843a4d5167b5d71e53cca3370cfee9d1ea96aadb8660d",
+   "line": 259
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+  "paper": {
+    "version": 1,
+    "datasets": [
+      {
+        "id": "c18d0ac5-eae3-4ea6-b12c-940bceda1e9d",
+        "name": "Six armies on 15 development bases",
+        "columns": [
+          "Method",
+          "Average score",
+          "Three-star raids",
+          "Destruction"
+        ],
+        "rows": [
+          [
+            "Base",
+            "38.90462962962963",
+            "0",
+            "56.729629629629635"
+          ],
+          [
+            "SFT",
+            "50.05277777777778",
+            "4.444444444444445",
+            "65.3962962962963"
+          ],
+          [
+            "SFT + GRPO",
+            "48.605555555555554",
+            "5.555555555555555",
+            "65.16296296296296"
+          ],
+          [
+            "Counterfactual",
+            "48.49351851851851",
+            "3.3333333333333335",
+            "64.34444444444445"
+          ],
+          [
+            "Scripted",
+            "56.01203703703705",
+            "2.5925925925925926",
+            "71.08518518518518"
+          ]
+        ],
+        "revision": 1,
+        "history": [],
+        "sheet": ""
+      }
+    ],
+    "figures": [
+      {
+        "id": "e1762348-48be-4368-a20c-8d157ce390a8",
+        "kind": "bars",
+        "title": "Average score over 270 simulated raids per method",
+        "dataset": "c18d0ac5-eae3-4ea6-b12c-940bceda1e9d",
+        "revision": 1,
+        "x": "Method",
+        "y": "Average score",
+        "caption": "One plan per base and army. Three battle seeds, corrected simulator 2561ce8.",
+        "group": "",
+        "subject": "",
+        "low": "",
+        "high": "",
+        "uncertainty": "",
+        "note": "",
+        "points": false,
+        "min": "0",
+        "max": "65",
+        "xlabel": " ",
+        "ylabel": "Average score (%)"
+      },
+      {
+        "id": "b41cdd3e-58aa-4769-a492-4e7cb1991587",
+        "kind": "bars",
+        "title": "Three-star raids over 270 simulated raids per method",
+        "dataset": "c18d0ac5-eae3-4ea6-b12c-940bceda1e9d",
+        "revision": 1,
+        "x": "Method",
+        "y": "Three-star raids",
+        "caption": "One plan per base and army. Three battle seeds, corrected simulator 2561ce8.",
+        "group": "",
+        "subject": "",
+        "low": "",
+        "high": "",
+        "uncertainty": "",
+        "note": "",
+        "points": false,
+        "min": "0",
+        "max": "6.6",
+        "xlabel": " ",
+        "ylabel": "Three-star raids (%)"
+      },
+      {
+        "id": "3ec10734-94fc-42e0-b12c-e40d5e46484f",
+        "kind": "bars",
+        "title": "Destruction over 270 simulated raids per method",
+        "dataset": "c18d0ac5-eae3-4ea6-b12c-940bceda1e9d",
+        "revision": 1,
+        "x": "Method",
+        "y": "Destruction",
+        "caption": "One plan per base and army. Three battle seeds, corrected simulator 2561ce8.",
+        "group": "",
+        "subject": "",
+        "low": "",
+        "high": "",
+        "uncertainty": "",
+        "note": "",
+        "points": false,
+        "min": "0",
+        "max": "80",
+        "xlabel": " ",
+        "ylabel": "Destruction (%)"
+      }
+    ],
+    "design": {
+      "palette": [
+        "#B5B5B5",
+        "#FFC83D",
+        "#8CC4FF",
+        "#F59BE6",
+        "#9BE06A"
+      ],
+      "groups": [
+        {
+          "name": "Average score",
+          "hatch": false,
+          "color": "#FFC83D"
+        },
+        {
+          "name": "Three-star raids",
+          "hatch": false,
+          "color": "#FFC83D"
+        },
+        {
+          "name": "Destruction",
+          "hatch": false,
+          "color": "#FFC83D"
+        }
+      ],
+      "font": 12,
+      "width": 175,
+      "minimum": 7,
+      "spacing": 8,
+      "bar_shadow": true
+    },
+    "events": []
+  },
+  "title": "Clashling Alpha development studies"
+}

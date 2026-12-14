@@ -1,0 +1,1401 @@
+{
+  "name": "th18",
+  "version": 2,
+  "grid": 44,
+  "near_copy_jaccard": 0.6,
+  "near_copy_overlap": 0.5,
+  "near_copy_tiles": 2,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "protocol": [
+    "observation: the policy gets eval::observe(full base) (plan::scouted's buildings, so no traps or hidden buildings; hero banners kept; Clan Castle troops removed) and its loadout, nothing else of the eval base",
+    "donors: guesses at hidden objects and Clan Castle troops borrow only from train.bases, under any of train.symmetries; never from eval sets",
+    "leakage: a training candidate is dropped, with its near-copy group, when under any symmetry, as placed or moved so the Town Halls coincide, its (defId, x, y) Jaccard with an eval base reaches near_copy_jaccard or near_copy_overlap of each base's non-wall buildings have a same-type building within near_copy_tiles tiles in the other",
+    "scoring: every plan is played on the full base once per seed in seeds (Battle::seed); rows are (base, symmetry, seed)",
+    "invalid: a plan that fails to parse or has fields the battle does not read, brings troops or counts beyond the loadout, drops outside the deploy zone of the observed base, or drops outside the battle scores 0 stars and 0% and is flagged invalid",
+    "symmetry: a set's symmetries transform the full base (Layout::transformed) before scouting; the policy is not told which",
+    "statistics: rows are averaged within a base, bases weigh equally; 95% CIs are percentile intervals of a bootstrap over bases"
+  ],
+  "sets": {
+    "dev": {
+      "description": "goofy_th18 train-split groups held back for model selection and training curves",
+      "symmetries": [
+        0
+      ],
+      "bases": [
+        {
+          "source": "goofy_th18",
+          "slug": "3XWtcIN52T",
+          "group": "3XWtcIN52T"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "4nA6kGx7d6",
+          "group": "4nA6kGx7d6"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "A4BOkmYELE",
+          "group": "A4BOkmYELE"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "AI0HAI71va",
+          "group": "AI0HAI71va"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "CAP7zdTu0H",
+          "group": "CAP7zdTu0H"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "CJQcZTTola",
+          "group": "CJQcZTTola"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "EuVh6HFHTD",
+          "group": "EuVh6HFHTD"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "EyLSxc8al3",
+          "group": "EyLSxc8al3"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "HexyXDsl2E",
+          "group": "HexyXDsl2E"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "WD1AYMw54A",
+          "group": "WD1AYMw54A"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "bIOWr2hNsz",
+          "group": "EyLSxc8al3"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "bQs7ZnTwwD",
+          "group": "bQs7ZnTwwD"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "iRwikZ6E9V",
+          "group": "iRwikZ6E9V"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "m3he9hUEqI",
+          "group": "A4BOkmYELE"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "pv0qPg5OU7",
+          "group": "iRwikZ6E9V"
+        }
+      ]
+    },
+    "heldout": {
+      "description": "goofy_th18 heldout split",
+      "symmetries": [
+        0
+      ],
+      "bases": [
+        {
+          "source": "goofy_th18",
+          "slug": "2Q5UpE5jS7",
+          "group": "2Q5UpE5jS7"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "66Qih4Z3ez",
+          "group": "66Qih4Z3ez"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "QV5FVuJ63o",
+          "group": "QV5FVuJ63o"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "R19N7NsUWR",
+          "group": "R19N7NsUWR"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "TY83hRsRCu",
+          "group": "TY83hRsRCu"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "YUdFqn8BBV",
+          "group": "YUdFqn8BBV"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "jojO8P4IIg",
+          "group": "jojO8P4IIg"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "nLXtJ6r2h7",
+          "group": "nLXtJ6r2h7"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "qeFnQUgMYQ",
+          "group": "qeFnQUgMYQ"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "r9CJOGJ9jj",
+          "group": "r9CJOGJ9jj"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "u62p6CChyg",
+          "group": "66Qih4Z3ez"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "vkxsESEqB8",
+          "group": "vkxsESEqB8"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "xq2mGV8ggm",
+          "group": "xq2mGV8ggm"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "y30gyEPqrT",
+          "group": "y30gyEPqrT"
+        }
+      ]
+    },
+    "heldout_sym": {
+      "description": "goofy_th18 heldout split under all 8 symmetries",
+      "symmetries": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "bases": [
+        {
+          "source": "goofy_th18",
+          "slug": "2Q5UpE5jS7",
+          "group": "2Q5UpE5jS7"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "66Qih4Z3ez",
+          "group": "66Qih4Z3ez"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "QV5FVuJ63o",
+          "group": "QV5FVuJ63o"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "R19N7NsUWR",
+          "group": "R19N7NsUWR"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "TY83hRsRCu",
+          "group": "TY83hRsRCu"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "YUdFqn8BBV",
+          "group": "YUdFqn8BBV"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "jojO8P4IIg",
+          "group": "jojO8P4IIg"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "nLXtJ6r2h7",
+          "group": "nLXtJ6r2h7"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "qeFnQUgMYQ",
+          "group": "qeFnQUgMYQ"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "r9CJOGJ9jj",
+          "group": "r9CJOGJ9jj"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "u62p6CChyg",
+          "group": "66Qih4Z3ez"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "vkxsESEqB8",
+          "group": "vkxsESEqB8"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "xq2mGV8ggm",
+          "group": "xq2mGV8ggm"
+        },
+        {
+          "source": "goofy_th18",
+          "slug": "y30gyEPqrT",
+          "group": "y30gyEPqrT"
+        }
+      ]
+    },
+    "real": {
+      "description": "every base in nulls_real",
+      "symmetries": [
+        0
+      ],
+      "bases": [
+        {
+          "source": "nulls_real",
+          "slug": "nulls-slot1",
+          "group": "nulls-slot1"
+        },
+        {
+          "source": "nulls_real",
+          "slug": "nulls-slot2",
+          "group": "nulls-slot2"
+        },
+        {
+          "source": "nulls_real",
+          "slug": "nulls-slot3",
+          "group": "nulls-slot3"
+        }
+      ]
+    },
+    "shift": {
+      "description": "goofy_th17 heldout split, built at the export's (TH18) levels",
+      "symmetries": [
+        0
+      ],
+      "bases": [
+        {
+          "source": "goofy_th17",
+          "slug": "0KcKIXFblY",
+          "group": "0KcKIXFblY"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "0s1btOQP16",
+          "group": "0s1btOQP16"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "0v9dWapiw7",
+          "group": "0v9dWapiw7"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "1tzXS2kba4",
+          "group": "1tzXS2kba4"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "4B1BxUkMln",
+          "group": "4B1BxUkMln"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "AdVz4sPsjA",
+          "group": "AdVz4sPsjA"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "DyPFBg7U4k",
+          "group": "DyPFBg7U4k"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "H5QZeKHPZM",
+          "group": "H5QZeKHPZM"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "JkbiNMs6Ba",
+          "group": "JkbiNMs6Ba"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "LAD2fzyqih",
+          "group": "LAD2fzyqih"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "QLqRYotiJs",
+          "group": "QLqRYotiJs"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "YHZ324Rfe1",
+          "group": "YHZ324Rfe1"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "Z11Kengi5w",
+          "group": "Z11Kengi5w"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "Zk9nHgi0nl",
+          "group": "Zk9nHgi0nl"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "eT973H7AoN",
+          "group": "eT973H7AoN"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "f4K9PWSJrS",
+          "group": "f4K9PWSJrS"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "hyaSdQFpDO",
+          "group": "hyaSdQFpDO"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "ioRgXVcKge",
+          "group": "hyaSdQFpDO"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "khsaNFGeTF",
+          "group": "khsaNFGeTF"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "ljRcmuICV6",
+          "group": "ljRcmuICV6"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "nHNffko0EH",
+          "group": "nHNffko0EH"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "xLwdPEZneP",
+          "group": "xLwdPEZneP"
+        },
+        {
+          "source": "goofy_th17",
+          "slug": "yfxorE5Cq3",
+          "group": "yfxorE5Cq3"
+        }
+      ]
+    }
+  },
+  "train": {
+    "description": "goofy_th18 train split minus dev, plus goofy_th17 train split, minus near-copies of eval bases (and their groups) under any symmetry",
+    "symmetries": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "candidates": 143,
+    "bases": [
+      {
+        "source": "goofy_th18",
+        "slug": "0GsbZcd114",
+        "group": "0GsbZcd114"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "0wHqMavtp5",
+        "group": "0wHqMavtp5"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "27zeh6Py0o",
+        "group": "27zeh6Py0o"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "2rH0QS84Ij",
+        "group": "2rH0QS84Ij"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "3W0v0g8WWZ",
+        "group": "3W0v0g8WWZ"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "3X0dCRIwNb",
+        "group": "3X0dCRIwNb"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "4X4n28FPGz",
+        "group": "4X4n28FPGz"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "65dxQ0KdYl",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "6nbhgHZsMn",
+        "group": "6nbhgHZsMn"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "6sSCQ9xSzf",
+        "group": "6sSCQ9xSzf"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "AOfuR25Xak",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "B6os9m6uoo",
+        "group": "B6os9m6uoo"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "C318RVfLrj",
+        "group": "C318RVfLrj"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "C9bdvef3R6",
+        "group": "C9bdvef3R6"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "CXSqnE6MCU",
+        "group": "CXSqnE6MCU"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "GHhAQfippd",
+        "group": "GHhAQfippd"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "GJIT0792Pq",
+        "group": "GJIT0792Pq"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "GLHvSuuYnk",
+        "group": "GLHvSuuYnk"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "HFsanCX7DD",
+        "group": "HFsanCX7DD"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "HOKgT88mgb",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "Ihbyj5M5wT",
+        "group": "Ihbyj5M5wT"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "InhmaHUUb5",
+        "group": "InhmaHUUb5"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "JcNxBVpLtC",
+        "group": "JcNxBVpLtC"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "LQZROyMjq0",
+        "group": "LQZROyMjq0"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "NEZYrNi2vM",
+        "group": "NEZYrNi2vM"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "OfR4pynWVk",
+        "group": "OfR4pynWVk"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "QPcZhuF1lV",
+        "group": "QPcZhuF1lV"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "QQmegYhhXZ",
+        "group": "QQmegYhhXZ"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "QhYc9rObGF",
+        "group": "QhYc9rObGF"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "S0ffzvmVQi",
+        "group": "S0ffzvmVQi"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "ThTmcObMZr",
+        "group": "ThTmcObMZr"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "U0w7DpULU1",
+        "group": "U0w7DpULU1"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "XJOhrlbU3s",
+        "group": "XJOhrlbU3s"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "YJkyglofbe",
+        "group": "YJkyglofbe"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "YLo3yD3AV0",
+        "group": "YLo3yD3AV0"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "YuKsO40iZX",
+        "group": "YuKsO40iZX"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "asCx3KoOZb",
+        "group": "asCx3KoOZb"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "azcIinYrO9",
+        "group": "azcIinYrO9"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "bdRUoGpfHP",
+        "group": "JcNxBVpLtC"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "cL7nInA0YK",
+        "group": "cL7nInA0YK"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "dNLZM8XlCu",
+        "group": "dNLZM8XlCu"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "datvx3R2P6",
+        "group": "datvx3R2P6"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "dxM3AJea9T",
+        "group": "dxM3AJea9T"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "e5rmLOF25Y",
+        "group": "e5rmLOF25Y"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "fGTPx5wtCW",
+        "group": "fGTPx5wtCW"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "gUeCsGv8J9",
+        "group": "gUeCsGv8J9"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "gtutox9rlZ",
+        "group": "gtutox9rlZ"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "hL0D5ajCe6",
+        "group": "hL0D5ajCe6"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "hZTwthbVoL",
+        "group": "hZTwthbVoL"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "hz637OleW3",
+        "group": "hz637OleW3"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "jVbfQhq705",
+        "group": "jVbfQhq705"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "jwSlPnK5T4",
+        "group": "jwSlPnK5T4"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "lPAHmVbY5c",
+        "group": "lPAHmVbY5c"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "mCG8AVKE7k",
+        "group": "mCG8AVKE7k"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "mi6MJ5nRJc",
+        "group": "mi6MJ5nRJc"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "mySDVioGI6",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "ngoBdesaZf",
+        "group": "ngoBdesaZf"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "o30cbh3UeC",
+        "group": "o30cbh3UeC"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "oJmuqv3Se3",
+        "group": "oJmuqv3Se3"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "p8AndzSAbX",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "rbxtliDiiS",
+        "group": "rbxtliDiiS"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "tiSGuvMKLM",
+        "group": "tiSGuvMKLM"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "uDkklO3xEL",
+        "group": "datvx3R2P6"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "xU3bu7qWL1",
+        "group": "6sSCQ9xSzf"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "xY3wVy6iwr",
+        "group": "cL7nInA0YK"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "xmEyYH6CEz",
+        "group": "65dxQ0KdYl"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "y4aJIhchKS",
+        "group": "y4aJIhchKS"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "yB0NPTS3sZ",
+        "group": "yB0NPTS3sZ"
+      },
+      {
+        "source": "goofy_th18",
+        "slug": "yTJKODlejj",
+        "group": "yTJKODlejj"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "0A8SFq3ChR",
+        "group": "0A8SFq3ChR"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "17201rqx5G",
+        "group": "17201rqx5G"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "17cuCi8Fip",
+        "group": "17cuCi8Fip"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "1bDHHs0Cql",
+        "group": "1bDHHs0Cql"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "1ic1qjiD5h",
+        "group": "1ic1qjiD5h"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "2BJ2ILm0Dx",
+        "group": "2BJ2ILm0Dx"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "3FjSker0d0",
+        "group": "3FjSker0d0"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "5DBSAFwfGx",
+        "group": "5DBSAFwfGx"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "5udBYquZuN",
+        "group": "5udBYquZuN"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "5wlm17DarJ",
+        "group": "5wlm17DarJ"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "6UPb10eb0p",
+        "group": "6UPb10eb0p"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "87YAaIbluN",
+        "group": "87YAaIbluN"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "8tCOrLjghi",
+        "group": "8tCOrLjghi"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "A3j0xmrGVu",
+        "group": "A3j0xmrGVu"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "BL9YL7fHW0",
+        "group": "BL9YL7fHW0"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "BXbLBi03lp",
+        "group": "1bDHHs0Cql"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "Cfs2zXPlfo",
+        "group": "Cfs2zXPlfo"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "DLiWygRSoX",
+        "group": "DLiWygRSoX"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "E6ih6RMEay",
+        "group": "E6ih6RMEay"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "EGBwmaZ4Eu",
+        "group": "EGBwmaZ4Eu"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "JACowBgmo9",
+        "group": "JACowBgmo9"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "JCmRvfQh9p",
+        "group": "JCmRvfQh9p"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "JlPapqzRH3",
+        "group": "JlPapqzRH3"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "KBlvdYnhRQ",
+        "group": "KBlvdYnhRQ"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "KeE7BrFuyA",
+        "group": "KeE7BrFuyA"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "N2e6f6ts8Z",
+        "group": "N2e6f6ts8Z"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "N5D76MYgUt",
+        "group": "N5D76MYgUt"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "OcfjhJV2DJ",
+        "group": "OcfjhJV2DJ"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "Q5Jn2zWpPD",
+        "group": "Q5Jn2zWpPD"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "Q6mb9Fa5b6",
+        "group": "Q6mb9Fa5b6"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "QjOGaxvz8F",
+        "group": "QjOGaxvz8F"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "RF3ImJa7Hi",
+        "group": "RF3ImJa7Hi"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "RMYAUn2lgc",
+        "group": "RMYAUn2lgc"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "RPoosp1FQh",
+        "group": "RPoosp1FQh"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "RrUL5q3kPz",
+        "group": "RrUL5q3kPz"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "SuilxMh1vC",
+        "group": "SuilxMh1vC"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "T7X2ocPhm2",
+        "group": "T7X2ocPhm2"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "VTHI1QpDvh",
+        "group": "VTHI1QpDvh"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "Vh6f4x13Wc",
+        "group": "Vh6f4x13Wc"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "Vv2nMtcLmR",
+        "group": "Vv2nMtcLmR"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "WmY12c0FG5",
+        "group": "WmY12c0FG5"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "X2DbuYKf76",
+        "group": "X2DbuYKf76"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "YEzfwm9up3",
+        "group": "YEzfwm9up3"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "ZLLZtpsPdI",
+        "group": "ZLLZtpsPdI"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "aAjTi3kxnO",
+        "group": "aAjTi3kxnO"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "auNbIq620L",
+        "group": "QjOGaxvz8F"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "bq5Hr1o9hl",
+        "group": "bq5Hr1o9hl"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "c7rkbmWGOF",
+        "group": "c7rkbmWGOF"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "eB8ropCd7M",
+        "group": "eB8ropCd7M"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "eGH4TGaxPr",
+        "group": "eGH4TGaxPr"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "ey2HiJiOZb",
+        "group": "ey2HiJiOZb"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "fauQDJK5oX",
+        "group": "fauQDJK5oX"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "gNAnaZA8sa",
+        "group": "gNAnaZA8sa"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "gZS7Evfn00",
+        "group": "gZS7Evfn00"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "hMC0jJO3K0",
+        "group": "hMC0jJO3K0"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "hbpOAK3ZLv",
+        "group": "RMYAUn2lgc"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "iBWXwajwNW",
+        "group": "iBWXwajwNW"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "iJqPOCjq36",
+        "group": "iJqPOCjq36"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "j4TEE440ul",
+        "group": "j4TEE440ul"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "lTecCeUMFo",
+        "group": "lTecCeUMFo"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "mTa72tXcPm",
+        "group": "mTa72tXcPm"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "nuj1kwONqG",
+        "group": "nuj1kwONqG"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "q53G3nYhFn",
+        "group": "q53G3nYhFn"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "sA5OV63iMu",
+        "group": "sA5OV63iMu"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "uuZkp5V9hg",
+        "group": "uuZkp5V9hg"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "xN2aaOsL32",
+        "group": "xN2aaOsL32"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "xWEn5gB5vJ",
+        "group": "RrUL5q3kPz"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "xaK3svRZLn",
+        "group": "xaK3svRZLn"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "xvi4RcSkfF",
+        "group": "xvi4RcSkfF"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "yEBakAXNBP",
+        "group": "yEBakAXNBP"
+      },
+      {
+        "source": "goofy_th17",
+        "slug": "z3W51szqRc",
+        "group": "0A8SFq3ChR"
+      }
+    ],
+    "dropped": [
+      {
+        "base": {
+          "source": "goofy_th18",
+          "slug": "21vCgPBnMm",
+          "group": "21vCgPBnMm"
+        },
+        "other": {
+          "source": "goofy_th17",
+          "slug": "khsaNFGeTF",
+          "group": "khsaNFGeTF"
+        },
+        "other_set": "shift",
+        "sym": 0,
+        "shift": [
+          0,
+          0
+        ],
+        "jaccard": 0.7239,
+        "overlap": 0.7945
+      },
+      {
+        "base": {
+          "source": "goofy_th17",
+          "slug": "RboQSnOKhM",
+          "group": "RboQSnOKhM"
+        },
+        "other": {
+          "source": "goofy_th18",
+          "slug": "nLXtJ6r2h7",
+          "group": "nLXtJ6r2h7"
+        },
+        "other_set": "heldout",
+        "sym": 0,
+        "shift": [
+          1,
+          0
+        ],
+        "jaccard": 0.4353,
+        "overlap": 0.7055
+      },
+      {
+        "base": {
+          "source": "goofy_th17",
+          "slug": "WFazVCAd2G",
+          "group": "WFazVCAd2G"
+        },
+        "other": {
+          "source": "goofy_th18",
+          "slug": "bQs7ZnTwwD",
+          "group": "bQs7ZnTwwD"
+        },
+        "other_set": "dev",
+        "sym": 0,
+        "shift": [
+          0,
+          0
+        ],
+        "jaccard": 0.9012,
+        "overlap": 0.8503
+      }
+    ],
+    "dropped_group_mates": []
+  },
+  "dev_skipped_groups": [
+    "21vCgPBnMm"
+  ],
+  "eval_overlaps": [],
+  "data_sha256": "c356e255d2b696136ddee8f2d877ae6b31620047ab6f4eaf433d33e35c756f3d",
+  "files": {
+    "goofy_th17/0A8SFq3ChR.json": "6e19d293033ce939f7dcbbd61a592321646217146b3cbbb7c2401742b6ef0828",
+    "goofy_th17/0KcKIXFblY.json": "b10f7989280e9a89128b3210144f90e41f25d21bd705a62b772a66e28fd5e0a6",
+    "goofy_th17/0s1btOQP16.json": "6f15ae5cf6b9fa38279057e2d19842053a44397483517a35155da9bd85d2c893",
+    "goofy_th17/0v9dWapiw7.json": "1af3ebf4638b2e686e1a5558665ea4392505876889d4e32301f9e82818ea4082",
+    "goofy_th17/17201rqx5G.json": "dfe608852482c4a58a6bf262b16d10106b356e3275ae17f49f3c58403438aa75",
+    "goofy_th17/17cuCi8Fip.json": "a725afdc16d9705fe1e7dae2f15d9bb7bc11cf1cff8c9172d9428bfb296b8bb1",
+    "goofy_th17/1bDHHs0Cql.json": "85d2d685dded0e863ba2c5fd3b46bdea1675b20da2ec8b9b4f6286e1d74cc3de",
+    "goofy_th17/1ic1qjiD5h.json": "c3139b0077659069d585ca8d2a079cf322783d4e18a2977f8310b8989eb0dd10",
+    "goofy_th17/1tzXS2kba4.json": "0921b5cea7ef48cd4beac71e5b784882301e006254bf76699cdd4a1f5f1b8ad5",
+    "goofy_th17/2BJ2ILm0Dx.json": "f7d3397a4c22fde8fbf3c2a374d6dcb17f6a3117ef392e8b0b7d8c0f3e8d8a29",
+    "goofy_th17/3FjSker0d0.json": "dbc4ea8743498ec457f60e050ac8d797690897ed1f72f8c3fa09b6cf636cb3b9",
+    "goofy_th17/4B1BxUkMln.json": "352a045793f44855fa0e944a68956e6ceae310bd86652667b3630af586cf4998",
+    "goofy_th17/5DBSAFwfGx.json": "efc925fd72e75904e0c8269e1c881c203d1b16e5ed32f0b2b9b91359cd7f7f32",
+    "goofy_th17/5udBYquZuN.json": "24bf5be2049ab22a936988117b2c01069110bbe3560e8abea45bbca778ef95c8",
+    "goofy_th17/5wlm17DarJ.json": "21a1194ec6e6af2db8b9ae699e85aa22e9556d76eca3e69fcca4b1b27b1dd2e0",
+    "goofy_th17/6UPb10eb0p.json": "a45102fadc378338ac4cc1764d1f42c3e2d5669ae48a2a1c54f7a16c63c49305",
+    "goofy_th17/87YAaIbluN.json": "05f52b34026d32daf8688a5298967b42e6a4e65e907708f7e4e21e0402c6c651",
+    "goofy_th17/8tCOrLjghi.json": "7bd2db483a80ce91ffe4eac0be9880ab77a16266438ffce3bc10d336f9b37f2e",
+    "goofy_th17/A3j0xmrGVu.json": "774f7e01decb980548327103185baea0f1a2979b11aafacc9f8c1b394fa3eb2d",
+    "goofy_th17/AdVz4sPsjA.json": "0106e45a56d0fbd37ae289ded3b9cbad7cd73ea8edd24ab232194cc93d9598ad",
+    "goofy_th17/BL9YL7fHW0.json": "28880f1daa10f70f01cca3ad0ef8c65ae475e8fd08bb8df2da0479e1c26a22e6",
+    "goofy_th17/BXbLBi03lp.json": "c5a06316c35215c8a7e52c8644a422a8e0bc289eee0d25b934e6e61452e8638a",
+    "goofy_th17/Cfs2zXPlfo.json": "a5dff96066d910ad87f03ab9c003cfcfb680fd3e76d26512e7e33991ecdb8f87",
+    "goofy_th17/DLiWygRSoX.json": "7633c16d11d39f2080074b91f3f26bf681e13fcafdb606e6a51c2259f9a2d0e0",
+    "goofy_th17/DyPFBg7U4k.json": "13af92798b60355437b7fb494ade55bfc5a08bdcd5731233161c3614106f3854",
+    "goofy_th17/E6ih6RMEay.json": "c1c43fed5eae3f6d8dffeaaa3d13ff1c05565cc7ec4fac79b9d4b27c351775f7",
+    "goofy_th17/EGBwmaZ4Eu.json": "91eaa6d9651bb0952099fcd32cdae40a6a91ff3648caef8a5920b7c8f37b5ed2",
+    "goofy_th17/H5QZeKHPZM.json": "fb92e718177bd0b7820eb4c2c8213389f7112fa1435fb7c1aef615d7a7fcf5f8",
+    "goofy_th17/JACowBgmo9.json": "577f278855b25cc652ef589f21eadf6fd297e994c796608f85cc9e6fbc42c06c",
+    "goofy_th17/JCmRvfQh9p.json": "dcfaa4627970b853b8b40c30fc6867a97ae319973b060b3ff3eff66d8c36195c",
+    "goofy_th17/JkbiNMs6Ba.json": "a00eabffc0170172dd6c43c8a73826c6bda14885ec3903bb4ea152d9e92ccf8e",
+    "goofy_th17/JlPapqzRH3.json": "6758c82ea386a0fc1908fbdadb626ea293d78c52bb5cf4cf937604870c1f2081",
+    "goofy_th17/KBlvdYnhRQ.json": "1670594a9d3e2f3d49f1319ae8733a4bc9f48ddf287eae9d6b4f5041587818f6",
+    "goofy_th17/KeE7BrFuyA.json": "a06d70b38baa0b8fbaaac08587fda8721a8a2e4b86b00aa383833f465819e91f",
+    "goofy_th17/LAD2fzyqih.json": "226a591adbab89f135aedbed56ef1b80a6c85b304ce55113c8a1f85ccad89794",
+    "goofy_th17/N2e6f6ts8Z.json": "25c8ded319ae2acb0da44683a6cd32e96724b264e4aa790dc816d52a3a16ec33",
+    "goofy_th17/N5D76MYgUt.json": "ad30e0dbc11274e0c618b458a46dd53eb1b4c2aa683ae886b886ab0d8dc3a9ab",
+    "goofy_th17/OcfjhJV2DJ.json": "8977748762ebbd4e0553ca08d9994911084987ee93503c7c93ec71d6ff61c675",
+    "goofy_th17/Q5Jn2zWpPD.json": "2b6934cb1b1f9f0524a03eb8d32f8757ba403840b553f776f0d9ea683adec096",
+    "goofy_th17/Q6mb9Fa5b6.json": "c28a3ec83c8e59943ab186fe7f05ac9168bc2252fa1b99a33098be5abd0a157e",
+    "goofy_th17/QLqRYotiJs.json": "0c19c261d04569c2817812e442418e86ab6641c4cf8188834bbc4d9a34c74100",
+    "goofy_th17/QjOGaxvz8F.json": "768120917f27732593f55f46b757f4a7c8950ce8a6000f1c9dac645af16ddcec",
+    "goofy_th17/RF3ImJa7Hi.json": "d4105c162ea5512ca578df20e0e077ff8bf3dbc34f07539c9768bcf883612ff3",
+    "goofy_th17/RMYAUn2lgc.json": "55f46d38baae394a1c13d0f3972b72a863aa76053c7267e1c9ff6d81976c6c5f",
+    "goofy_th17/RPoosp1FQh.json": "6359f05a4964c1ac510df188beaa7bb896a9340c8db0b747d1bd9c58b3d94ca0",
+    "goofy_th17/RrUL5q3kPz.json": "a57c615c7f3ea4165b05fc8dced04ce5e1b1e09dd53ef0ad4e536ce97966e2b0",
+    "goofy_th17/SuilxMh1vC.json": "f1cd82037d5ca079ccbae3b1e1b3394555d234391bb081d8b52c5b3793784092",
+    "goofy_th17/T7X2ocPhm2.json": "397849efd5ffbc0c46baa7a9a69d2eeb3ddb6a513addb02ab979856fa918425e",
+    "goofy_th17/VTHI1QpDvh.json": "edda686a54dbe9f1db9b22c0ab46183c8b39a04f9c3596d55bda72fbd32760b2",
+    "goofy_th17/Vh6f4x13Wc.json": "7e983ac8f75491291b21ce38f855d76a777fb6e3ea34839520cd946fe1f186e0",
+    "goofy_th17/Vv2nMtcLmR.json": "6b3b01932b6bb45e350a953dd6fdbb89f12b5dd40169e1c25559880a8e3d87a0",
+    "goofy_th17/WmY12c0FG5.json": "4056300b5d9b71e4ccc53f3ef92c5669084990bf03632d95ce83f2186ec37c99",
+    "goofy_th17/X2DbuYKf76.json": "d2b8903765401e285f8441926988f9d1b0a1d73f289bfed6d8547fabf0542dfc",
+    "goofy_th17/YEzfwm9up3.json": "54619f3ceb57322c6fcf41ee184ba89f39fc56c57e071e82de8ba20a4a949e70",
+    "goofy_th17/YHZ324Rfe1.json": "2232db21f752d9d655c1cdd33675bcb68f5b3bf20023ea99d3123e08ab244614",
+    "goofy_th17/Z11Kengi5w.json": "a7a6b31b38b9b23c9ab034f1cdc88a1e59786c7c27a6b51ae364864ea38bd5d5",
+    "goofy_th17/ZLLZtpsPdI.json": "e85ec8747652debf5bc15a3b7ee36b4a0333c2a8580ccbea564ff7e0dc1d4b06",
+    "goofy_th17/Zk9nHgi0nl.json": "d0f59a6c02a1b5331a8636791863e5bf61a7026b50401d895f9713af272cb148",
+    "goofy_th17/aAjTi3kxnO.json": "571d6d9c807db6e0f5cd3c9741f2c00821082fa5aab602bb8afdb61956230f7e",
+    "goofy_th17/auNbIq620L.json": "f11579859e7d2e56a066cac47cc5e7300d0c8c5d8a3aac340758739f288720bd",
+    "goofy_th17/bq5Hr1o9hl.json": "c20a9a67e65f803b5e68e4584b84814518b93ce00008a33594257088c5e80ba7",
+    "goofy_th17/c7rkbmWGOF.json": "1f77438aef399dcf0d49fc7f27769b086a9a4de53de2a56a46f762da3f1266f7",
+    "goofy_th17/eB8ropCd7M.json": "a6c8f0e2ce9620b1459ed1ae6bf3bf9c4e3f6c6f084e9312a4e1e9bffff9b40a",
+    "goofy_th17/eGH4TGaxPr.json": "07894ec720619d17a182d9d76268e8baf98002f41454226d19aa7a5cda0474b8",
+    "goofy_th17/eT973H7AoN.json": "81c72811032b138b10984887f3967ca358e0b7eedf656100218bb0e4b8871550",
+    "goofy_th17/ey2HiJiOZb.json": "e21f3113cba862d52fbbdf2b1d3cacc86c4dd06779f61923ead17449c1e81ad8",
+    "goofy_th17/f4K9PWSJrS.json": "58e530e8876fbe7075a6d7eea46c4fc328aff655c899c846f7b5a74998c10f2d",
+    "goofy_th17/fauQDJK5oX.json": "216ae04d71cab95f394aa46edb32820d96048a438d5e8cce93e2dee5fb5db742",
+    "goofy_th17/gNAnaZA8sa.json": "9152623424eddb47751bd2fd23d181da21dc44232d8a450b675653a0a3cb73d7",
+    "goofy_th17/gZS7Evfn00.json": "57755284153abee7df0e024f0e49837f2da29fcdee999858716b4a532baf7634",
+    "goofy_th17/hMC0jJO3K0.json": "1bbb972df41ba1248d7868bbe1e42a2dae5f6c48277d1265e648f87bcb820222",
+    "goofy_th17/hbpOAK3ZLv.json": "ba1ab87444e2fd97b397f4b114edd167509fa9e8d60651fbdeea85404c93afc2",
+    "goofy_th17/hyaSdQFpDO.json": "63d2979890ff45b8a3e702479c0056c52436d1c4c6409f0ea55d284e20863a67",
+    "goofy_th17/iBWXwajwNW.json": "534e5f03823dbad823e8b78ee893132f2de6db959e136955157634afe805e2a0",
+    "goofy_th17/iJqPOCjq36.json": "ee2c63eefe9fc4ec46d61423416d4c1df5b037f07f21a039ed8ecd2ebf5eec23",
+    "goofy_th17/index.json": "cdfe56d821a29475cd870ed621fe1d9cfacfa23371abbb659831e8468bbe93da",
+    "goofy_th17/ioRgXVcKge.json": "81f4e51c04b7012da25fb62b51f54ef8d7e54e4aac3e4fd5a8ccecbe884c9dac",
+    "goofy_th17/j4TEE440ul.json": "5ccd929a6587db0369501578ed797e607c356e8bbb544cd2b9aeef7d03284fa9",
+    "goofy_th17/khsaNFGeTF.json": "f2e87af7a51d3c2ea685db33144b9bb373c2449baf7fa5c921a5a03336ffd77b",
+    "goofy_th17/lTecCeUMFo.json": "225044b08427075eba77dcb00e744a8649285405ce972adeae91279a6eba5a3c",
+    "goofy_th17/ljRcmuICV6.json": "5d217fa0d50ebc5673af736a7cd18a12b4ece6a48d365fac2ca4a24426c5a865",
+    "goofy_th17/mTa72tXcPm.json": "d10cef022f2d8518c1f8048bcf2d6509a6d23bc8adcf70aba68dc75b1392db04",
+    "goofy_th17/nHNffko0EH.json": "73f58bbbb49d99bd5a09c26d9f73c7f86667de724e6da594011d769fab812e19",
+    "goofy_th17/nuj1kwONqG.json": "12828dd94405bfa909788daddc00662d0bcba533f03e289b2a011d1e3b6ca71b",
+    "goofy_th17/q53G3nYhFn.json": "45139a3c74323016a841c7f4ebc09769ad7e5f82d871bc1e658a9ea6f7fb82e3",
+    "goofy_th17/sA5OV63iMu.json": "d5d981f69807d5a604a79aea45d0fca8f0e5f277bc704ee36719f7961f15159a",
+    "goofy_th17/uuZkp5V9hg.json": "1ced3460223ca7ec6cfab1007192011273aaf7d8c1145d0ddf85c723b07b52d6",
+    "goofy_th17/xLwdPEZneP.json": "cbac56a54e909ec12f0b101e368127b50053e2880bf2e49dadf26339ab2f0dfe",
+    "goofy_th17/xN2aaOsL32.json": "aa590d9cfbc894b8d881068b7e1d8515c7c524db1a720f3a90b247a730dc437e",
+    "goofy_th17/xWEn5gB5vJ.json": "ac01844da34da1cb0d63aaac4841e5b5dccd91d5791e9b62c6d15dc6b9673fe8",
+    "goofy_th17/xaK3svRZLn.json": "1ef9e7188dd133b0f06bffc27d5f1a0d0f33fe1bd47914c44a2ec7719a7713d6",
+    "goofy_th17/xvi4RcSkfF.json": "5ebb15e70c43a2f1ee3fa7cf74d2785c56080cd002865ce0ab1d379f8dc8e561",
+    "goofy_th17/yEBakAXNBP.json": "c7c4bd2603f45ca2a965017fe2d2ac05a34b0ea4a8694d0520ea710c1ba3c989",
+    "goofy_th17/yfxorE5Cq3.json": "06dc1fe6677a343b45ceed3437932c0ad20f476af8b0826ce109a2d9654b4c9f",
+    "goofy_th17/z3W51szqRc.json": "fc6636cd60b38b60ec1ed384d3fffc0663b3fceab837a983d88f37a6c32fe02d",
+    "goofy_th18/0GsbZcd114.json": "054ad70a6054fe9007d747890b4da7c9acd53590b9277f63032540e2caf68d2e",
+    "goofy_th18/0wHqMavtp5.json": "455790aa6aa0365b6bc43afda19d3fb2088049b2f6db0d0e76d8ce42c7bce127",
+    "goofy_th18/27zeh6Py0o.json": "7092d858babe3358570a58ac78a6a2f71944c1a7e797fc1c94a3c586eed216b3",
+    "goofy_th18/2Q5UpE5jS7.json": "b9a90d937fd152c0b4ad3cd0633add5c76ecd91fd92ec3dbb19bc63a1bf2c029",
+    "goofy_th18/2rH0QS84Ij.json": "f664d733e9e70b650410abf67f3156553f953b4db85af4f915740552861b381d",
+    "goofy_th18/3W0v0g8WWZ.json": "fba9dbf710bc957bad8f92b7c5314af5137902768de18c0c20fe9e2425671d2b",
+    "goofy_th18/3X0dCRIwNb.json": "2459e1ab87064a25cfd679a44fc099885a602ee1523b7434b11cd158d312a8e7",
+    "goofy_th18/3XWtcIN52T.json": "93c22d6365ac8d967f1631559e0e3ebbd6b2b4bf12eeb0d6702c95960b5e9a4d",
+    "goofy_th18/4X4n28FPGz.json": "ae9e88eef95759221915ca9174aa91cb7b7dce555f210b18ce6d1b02c6fe7501",
+    "goofy_th18/4nA6kGx7d6.json": "1e5c231c2bcf354cb9d41f23325603cfa09bf7b0d46f82e6000838a92b5d9c91",
+    "goofy_th18/65dxQ0KdYl.json": "eb038d439dd3c7eb9f5cb467ec2b193717e5b5955b8a3423fa46469d26001114",
+    "goofy_th18/66Qih4Z3ez.json": "9dd0ae15d3d40d6dc72e01a98e65db3cae2704a5ae8a86d0a81fc2f43cbb87f4",
+    "goofy_th18/6nbhgHZsMn.json": "c289c6e50dfc9fec96919295c15fc266664a0ee5bbe4ba0c1043022f66a0e2a6",
+    "goofy_th18/6sSCQ9xSzf.json": "8310765f4aa1a229e170d733dba1c106df7b792fe26fb421c703594d36e29096",
+    "goofy_th18/A4BOkmYELE.json": "0ce428b091a733bb92142137db17df15baf38151d8be232a7ebad6de0a399784",
+    "goofy_th18/AI0HAI71va.json": "56db8e6a59b0d74b8e5be826eaf32dd893287afa2d04c20f6bf83ad51f0f014f",
+    "goofy_th18/AOfuR25Xak.json": "d2ba71514ac6ea55c0583fd7a5eeb6774d8bc9c3d96b03dcb24324fc96f23bd0",
+    "goofy_th18/B6os9m6uoo.json": "57195c0dd6533fb150bf1b9cf2f4eced770197e794f63c31a268e871e65e123b",
+    "goofy_th18/C318RVfLrj.json": "d585f2311d93e1b079a774f98a54eb831a68ebcd8a8e7cde7faf1ea99f40dad6",
+    "goofy_th18/C9bdvef3R6.json": "ef05e21778a71a71c75557b9ee0639dfddf7b27c255a786cfd72ae7d54994fca",
+    "goofy_th18/CAP7zdTu0H.json": "4d7f81d55fd73da13ebf0d655b7568dad6e80019f0c0208adad1a2e5f1d26c0b",
+    "goofy_th18/CJQcZTTola.json": "d383e9c764fb786ca0960bafb1f1bab9622d079238f7eebba8ff9c2730ad1423",
+    "goofy_th18/CXSqnE6MCU.json": "adc7db0e5cdcf0460140e1828019b790fb98c3f987ac747eaf218908bbc2e59f",
+    "goofy_th18/EuVh6HFHTD.json": "6ebc5fd3860a852630a344788af75d7d36ac65c59ad40b697feb933f6ad7dd00",
+    "goofy_th18/EyLSxc8al3.json": "d3a793eb681447f5d757c5784c81b92724a3edf3fa60cc2cbdf36e0c717dea41",
+    "goofy_th18/GHhAQfippd.json": "d6254fe3132cab2f3647e92780384a51a294e375659597deb981bb1af395e355",
+    "goofy_th18/GJIT0792Pq.json": "c3c43ccc6ca1961093451bc39e34c3cf19993c0b68917e6209cd1374f8a69163",
+    "goofy_th18/GLHvSuuYnk.json": "f74d65db8d7fdf07ce899b2e261ac31fe1f8d16b68e51c58922393cb2773884c",
+    "goofy_th18/HFsanCX7DD.json": "5b740a04dbb3ee7e6567a726bf7fc3a75d543e5641b3f0e1cc8b34aeb7ed480e",
+    "goofy_th18/HOKgT88mgb.json": "570ed946a3c15739476bd88573311fe3641f93dec068b61086ea4aee0f0c6790",
+    "goofy_th18/HexyXDsl2E.json": "7a651b59da7264f0cf3d9ad0c9cd3a6a035fae59d11cb69fb2e4676d3ca68017",
+    "goofy_th18/Ihbyj5M5wT.json": "022d2616cde6605341ab6b6b64fe73a980c3b10f5bac801d13a23c9e1c5a9020",
+    "goofy_th18/InhmaHUUb5.json": "c12cfa6a83ee1035f2674ef64b81f3619abfc37dc2a7b704bc865d3c218a39c9",
+    "goofy_th18/JcNxBVpLtC.json": "05161f9f4d921eb3abe681bdcd9c092820a429e4c9b5c747396ce6a714415fdb",
+    "goofy_th18/LQZROyMjq0.json": "e5dc680d7bf64e6cc8007a737f327aa7a8ae9842b9c6f37708eb8835cc9be389",
+    "goofy_th18/NEZYrNi2vM.json": "6bdb26d8a6056d3afb9b4061464475a64cd6bed7dbd1d005a66df34feb4ecc87",
+    "goofy_th18/OfR4pynWVk.json": "7f1395e235f0f13550c1ca27779e451b9e67b0663d6ecb3ea638fab1ba6155e0",
+    "goofy_th18/QPcZhuF1lV.json": "757a6c9bc1a04bf0490dc74e5fa2b506e494630f3aa3d40e344e8c090534f4b7",
+    "goofy_th18/QQmegYhhXZ.json": "a4e432214e5baf9682845563a8801d108d948a077498745fb550a3c1aa5d035e",
+    "goofy_th18/QV5FVuJ63o.json": "742d747c9587a2158370b6c030ac783b53599ec473cc6ca7cd3a093353a37e02",
+    "goofy_th18/QhYc9rObGF.json": "5e6fc8b721b2ce58f1f9d86b158b23dad19b05f79c0bf211dcd37bd909bd7101",
+    "goofy_th18/R19N7NsUWR.json": "20943890956bbc1e05ce50a81ad80a04bf66290981d5de900f6fcfbb6db6956b",
+    "goofy_th18/S0ffzvmVQi.json": "6b9744a4340b2ed0bedca0676c13301d8b5fc9324b0bc8c0db2880448440bf3a",
+    "goofy_th18/TY83hRsRCu.json": "19283d642565f44b9cbefbbfb03d8a04c2482db09666b85af0f668a03a95cdd1",
+    "goofy_th18/ThTmcObMZr.json": "fc1d1c3a588c4f20cfd77079415dd416ee3d110753832a5844b2aa88dbee64c6",
+    "goofy_th18/U0w7DpULU1.json": "dfc5b4aa35005fe6c4c8e80976bbe8171a5e71062e49ff1d774fc8a78e1c109d",
+    "goofy_th18/WD1AYMw54A.json": "43f312826ba5af46c63b7028d81ffdc5e58073c07bafc3b16f5392dbe28f4620",
+    "goofy_th18/XJOhrlbU3s.json": "767e0ad9391ed924dc50c2edbe9e89eb193291124159bafa254c74af220e22ec",
+    "goofy_th18/YJkyglofbe.json": "25b67b6d7a6ed12b36f7073f6b28204cf4bb4672a1777ef0ab32b8805e9cfe0a",
+    "goofy_th18/YLo3yD3AV0.json": "88d233102d47a73edcbd56898e79cabc0f227f910f805a61efda510cb9f35795",
+    "goofy_th18/YUdFqn8BBV.json": "783e0c1456d6c31cff00bd81fe1d03fa464be8eec8b8c235aaacd7741b65432b",
+    "goofy_th18/YuKsO40iZX.json": "a151e8a380b1b21c82511093b35c30f9706fac590efcd525d0fe5d53562e5103",
+    "goofy_th18/asCx3KoOZb.json": "cfcfc916b966c4d387d4a81c1f9982acbc0fe1c367e4aa62256ce84f9a078979",
+    "goofy_th18/azcIinYrO9.json": "b35007959972d5e287776de429d23210500172b1bab2bddaca42b09344b998da",
+    "goofy_th18/bIOWr2hNsz.json": "6e7daf1c31c97c2e25860ded99995bac3b35fc5f14c4630e36c2d0a6590d9f7e",
+    "goofy_th18/bQs7ZnTwwD.json": "b015ab10fdc6b5000a51bf3e9d74357fe45152fdfb4c41182331094d36c9bdce",
+    "goofy_th18/bdRUoGpfHP.json": "57a7d0ca13aa4ad213ef4433e3f9f43b2dd2019def3637dc18c1b798d276af3f",
+    "goofy_th18/cL7nInA0YK.json": "3aa8bee4138f0585aabdfeb80684f064951b69c2d2b109af6a2d93c41b3c1c13",
+    "goofy_th18/dNLZM8XlCu.json": "4f8e591e7e11f91ad37bc34ed4a1e4ae0ebbaa16c47aeb91f48d4c8bb98e7afa",
+    "goofy_th18/datvx3R2P6.json": "54a9dc064d753c2d183bfc9a9901c86379dbb304876df84cacaacadb6f66025f",
+    "goofy_th18/dxM3AJea9T.json": "54fe2fb2482e3f0c6ebb659fe13a226c61e30b8cc3302fb38f879c3949431460",
+    "goofy_th18/e5rmLOF25Y.json": "f3a56cb133ed8cea9a5cfd3c64ea5c44106bd7653755d4315a9c417a1fe8c727",
+    "goofy_th18/fGTPx5wtCW.json": "2b54ffaa4a70b931a0555e7c2cf073d0ce26e9b278778bc7307697d6574f0180",
+    "goofy_th18/gUeCsGv8J9.json": "45d1f0690a2626daf60df7c437ce29e10e8033f176b37f1b26220b2e63c7359d",
+    "goofy_th18/gtutox9rlZ.json": "e8e153e51ca1310b4f7427eaa421b69533d7f892ccfa19d059007b089aa7a3d3",
+    "goofy_th18/hL0D5ajCe6.json": "4cd41288a33fb07327a0379c7cd1b6a34608d8fd07a096c8092f8c933025cd77",
+    "goofy_th18/hZTwthbVoL.json": "f58bbd42ed1f9e9084fda7d775fc3ad9357b5bfcda17b969df15bd59b8b94868",
+    "goofy_th18/hz637OleW3.json": "70b9f92691282d3e0c74007208c4087218820483ff09c9422bdb0c333f1036af",
+    "goofy_th18/iRwikZ6E9V.json": "11cd3281cb1d90a2a51474788b082f586ffc83aac0fe9cfc5b822d71cf08cd0d",
+    "goofy_th18/index.json": "ca037117f1109245d6fc3d0f0dc336f354809f49be8ab8f6bf5514810b2ec486",
+    "goofy_th18/jVbfQhq705.json": "ae196d77985b05454d69ffe47d58252ec3f3194b359ff736507c9a9bdd317807",
+    "goofy_th18/jojO8P4IIg.json": "71ab5840eddbbe61645f4ec71ae74edb4568c7998a6a7744d07bdc078a441c7d",
+    "goofy_th18/jwSlPnK5T4.json": "48f2abfa252d5e9ff579ffad4454ba02ef1b8b053c2d8eed88f669e88dedd82b",
+    "goofy_th18/lPAHmVbY5c.json": "95d88e26f4a467a4bd95725000c1e470c666f1b2f62579e42231d28a847892fe",
+    "goofy_th18/m3he9hUEqI.json": "76a51cbc86cf7e40e5f15b8e88d9cbd3e065a5c7bfa2f1d8a2c24c8a3a6c59c0",
+    "goofy_th18/mCG8AVKE7k.json": "82622cc62d70b76d06329e54638c49331a1da130d33d3120441d27a114c26cee",
+    "goofy_th18/mi6MJ5nRJc.json": "6b25a73f3b4199d68b544e84fdb6f9c0aba5546104fa79f40c1ce40901d61fee",
+    "goofy_th18/mySDVioGI6.json": "9f6775e06434dbe0fb4be10dda10fd8a1529b95af39c3af2f5d71e0adeca27c4",
+    "goofy_th18/nLXtJ6r2h7.json": "a89e1fb6deebd4c836a7f3b2da2b6e7949779fee31315a13bbeecb5db866b711",
+    "goofy_th18/ngoBdesaZf.json": "5af60d656d8156ed03f969ca905de6f34295ce9c4943ce074c0a32a9ab72bb62",
+    "goofy_th18/o30cbh3UeC.json": "66b2f649579f3215ae734d8716986700040890f52f0729ccb5ca4ba600ae3e98",
+    "goofy_th18/oJmuqv3Se3.json": "036a40ce62bde255cc31fcc17626900c0045234e143e1db0503694fcaceaff8a",
+    "goofy_th18/p8AndzSAbX.json": "46a47f6d8f631a3b1927a080ff37b6a81f822c85e62427cec32a68b081292cad",
+    "goofy_th18/pv0qPg5OU7.json": "43daf01bf06292e6e206bb37de8f3371be8e29efabd7a44a6e75a86fdbe5cc45",
+    "goofy_th18/qeFnQUgMYQ.json": "161d3d1ecb6760c249d859cf2bb759792adfeebb5393341176006f0c8a2bd7ef",
+    "goofy_th18/r9CJOGJ9jj.json": "ef9ae57c23b84455dfc958165b398acf38af11fb5a5b52ed93f9b58e5a707298",
+    "goofy_th18/rbxtliDiiS.json": "1087b94a10f6917dbfb3d8656b0c8ead436b9a3602f6c291fbc93e335c56cf44",
+    "goofy_th18/tiSGuvMKLM.json": "8be30343a6f5edbd0be5efcacf0869f79ce75fd9510147e29b81489f8ff570e7",
+    "goofy_th18/u62p6CChyg.json": "3d7b2b2f907a2f609dceb9d1516f5b17018714c07e5df5151a4463e618b6ef97",
+    "goofy_th18/uDkklO3xEL.json": "a1c842153e9e3ee5482010e6925aaa18653f6c9f7727ff15609a749bbc7b4824",
+    "goofy_th18/vkxsESEqB8.json": "dbd3d5c103a07e8dab6e0cc41d215cc5e34caaad0dfee9c32672614ccb954bf3",
+    "goofy_th18/xU3bu7qWL1.json": "b6431ea91a2d2cd1c362dca1481613b11eeceb7c18a8331e0944d72c195076dd",
+    "goofy_th18/xY3wVy6iwr.json": "9cd3283523505d4ce5c86a794ef9f02bd4a661da1fbf33fb5811fae1506a8f32",
+    "goofy_th18/xmEyYH6CEz.json": "629bef7f34665f124c5e8fa7a1b6382e790cd84f7bbdfb38c1e15fdf7f6a8242",
+    "goofy_th18/xq2mGV8ggm.json": "4faef72bb1fc614eedb3a5ac01043d5dbe092fe12559d7e518b94f68e2b20b47",
+    "goofy_th18/y30gyEPqrT.json": "97d6c36ee81cbecb43b256591feadfa3a1c3f151be605a3d0df99a48a3d01f90",
+    "goofy_th18/y4aJIhchKS.json": "0f49c2b94792adf6e36c813f3c0eadae3703b1f82bae0a24b449852876737fdf",
+    "goofy_th18/yB0NPTS3sZ.json": "d5e5112d9d8b4fa7deaaeabc4c671964dbe0901c6983647cff58590055972bc5",
+    "goofy_th18/yTJKODlejj.json": "31e75462239f98728be55cacdd441a5825518beb88c44093d92c00211e2a55a0",
+    "nulls_real/index.json": "bb67c91d3c401d51537c2828e4568658995f0f41ebb2515036f6fcd44ac058e8",
+    "nulls_real/nulls-slot1.json": "d2cf469d180af354ad4ca1940018f4b4827acc5c958acb6f57506c36d5cd5db8",
+    "nulls_real/nulls-slot2.json": "3f07db6eb7239b273fd9059e82b4ad0269e2728837e76182bd3ac8d6b862a716",
+    "nulls_real/nulls-slot3.json": "d85853abaf6de492f4d8ce9f6fd1332a77087dbd64677794e3cd93fc7373ba8d"
+  },
+  "checksum": "fcc3edcd949840e2523ce6e8ca05e1c78932ffdf91178993372f4a93bf1881e0"
+}

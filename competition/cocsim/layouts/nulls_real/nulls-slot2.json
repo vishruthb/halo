@@ -1,0 +1,2504 @@
+{
+ "slug": "nulls-slot2",
+ "name": "Null's HV layout slot 2",
+ "thLevel": 18,
+ "buildings": [
+  {
+   "defId": "air-bomb",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "defId": "air-bomb",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "defId": "air-bomb",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "defId": "air-bomb",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "defId": "air-bomb",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "defId": "air-bomb",
+   "x": 27,
+   "y": 34
+  },
+  {
+   "defId": "air-bomb",
+   "x": 30,
+   "y": 34
+  },
+  {
+   "defId": "air-bomb",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "defId": "air-defense",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "defId": "air-defense",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "defId": "air-defense",
+   "x": 27,
+   "y": 27
+  },
+  {
+   "defId": "air-defense",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "defId": "air-sweeper",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "defId": "air-sweeper",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "defId": "archer-tower",
+   "x": 27,
+   "y": 35
+  },
+  {
+   "defId": "archer-tower",
+   "x": 30,
+   "y": 31
+  },
+  {
+   "defId": "army-camp",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "defId": "army-camp",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "defId": "army-camp",
+   "x": 20,
+   "y": 40
+  },
+  {
+   "defId": "army-camp",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "defId": "b-o-b-s-hut",
+   "x": 27,
+   "y": 31
+  },
+  {
+   "defId": "barracks",
+   "x": 28,
+   "y": 39
+  },
+  {
+   "defId": "blacksmith",
+   "x": 23,
+   "y": 37
+  },
+  {
+   "defId": "bomb",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "defId": "bomb",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "defId": "bomb",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "defId": "bomb",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "defId": "bomb",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "defId": "bomb",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "defId": "bomb",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "defId": "bomb",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "defId": "bomb-tower",
+   "x": 10,
+   "y": 35
+  },
+  {
+   "defId": "bomb-tower",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "defId": "builder-s-hut",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "defId": "builder-s-hut",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "defId": "builder-s-hut",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "defId": "builder-s-hut",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "defId": "builder-s-hut",
+   "x": 34,
+   "y": 35
+  },
+  {
+   "defId": "clan-castle",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "defId": "crafting-station",
+   "x": 21,
+   "y": 22,
+   "mode": "hero-hunter"
+  },
+  {
+   "defId": "dark-barracks",
+   "x": 40,
+   "y": 37
+  },
+  {
+   "defId": "dark-elixir-drill",
+   "x": 6,
+   "y": 41
+  },
+  {
+   "defId": "dark-elixir-drill",
+   "x": 10,
+   "y": 41
+  },
+  {
+   "defId": "dark-elixir-drill",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "defId": "dark-elixir-storage",
+   "x": 39,
+   "y": 26
+  },
+  {
+   "defId": "dark-spell-factory",
+   "x": 39,
+   "y": 33
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "defId": "elixir-collector",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "defId": "elixir-storage",
+   "x": 34,
+   "y": 32
+  },
+  {
+   "defId": "elixir-storage",
+   "x": 41,
+   "y": 5
+  },
+  {
+   "defId": "elixir-storage",
+   "x": 41,
+   "y": 10
+  },
+  {
+   "defId": "elixir-storage",
+   "x": 41,
+   "y": 15
+  },
+  {
+   "defId": "firespitter",
+   "x": 14,
+   "y": 36
+  },
+  {
+   "defId": "firespitter",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "defId": "giant-bomb",
+   "x": 37,
+   "y": 6
+  },
+  {
+   "defId": "giga-bomb",
+   "x": 24,
+   "y": 26
+  },
+  {
+   "defId": "gold-mine",
+   "x": 3,
+   "y": 41
+  },
+  {
+   "defId": "gold-mine",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "defId": "gold-mine",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "defId": "gold-mine",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "defId": "gold-mine",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "defId": "gold-mine",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "defId": "gold-mine",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "defId": "gold-storage",
+   "x": 0,
+   "y": 41
+  },
+  {
+   "defId": "gold-storage",
+   "x": 14,
+   "y": 41
+  },
+  {
+   "defId": "gold-storage",
+   "x": 17,
+   "y": 41
+  },
+  {
+   "defId": "gold-storage",
+   "x": 24,
+   "y": 41
+  },
+  {
+   "defId": "helper-hut",
+   "x": 0,
+   "y": 36
+  },
+  {
+   "defId": "hero-hall",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "defId": "hidden-tesla",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "defId": "hidden-tesla",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "defId": "hidden-tesla",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "defId": "hidden-tesla",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "defId": "hidden-tesla",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "defId": "inferno-tower",
+   "x": 7,
+   "y": 29,
+   "mode": "multi"
+  },
+  {
+   "defId": "inferno-tower",
+   "x": 17,
+   "y": 12,
+   "mode": "multi"
+  },
+  {
+   "defId": "inferno-tower",
+   "x": 35,
+   "y": 18,
+   "mode": "multi"
+  },
+  {
+   "defId": "laboratory",
+   "x": 33,
+   "y": 39
+  },
+  {
+   "defId": "monolith",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "defId": "mortar",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "defId": "mortar",
+   "x": 19,
+   "y": 6,
+   "mode": "burst"
+  },
+  {
+   "defId": "mortar",
+   "x": 23,
+   "y": 29
+  },
+  {
+   "defId": "mortar",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "defId": "multi-archer-tower",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "defId": "multi-archer-tower",
+   "x": 7,
+   "y": 34
+  },
+  {
+   "defId": "multi-archer-tower",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "defId": "multi-gear-tower",
+   "x": 18,
+   "y": 21,
+   "mode": "long-range"
+  },
+  {
+   "defId": "pet-house",
+   "x": 37,
+   "y": 39
+  },
+  {
+   "defId": "revenge-tower",
+   "x": 25,
+   "y": 22
+  },
+  {
+   "defId": "ricochet-cannon",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "defId": "ricochet-cannon",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "defId": "ricochet-cannon",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "defId": "scattershot",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "defId": "scattershot",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 7,
+   "y": 37
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 13,
+   "y": 36
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 15,
+   "y": 30
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 28,
+   "y": 25
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "defId": "seeking-air-mine",
+   "x": 36,
+   "y": 13
+  },
+  {
+   "defId": "skeleton-trap",
+   "x": 4,
+   "y": 7,
+   "mode": "ground"
+  },
+  {
+   "defId": "skeleton-trap",
+   "x": 7,
+   "y": 4,
+   "mode": "air"
+  },
+  {
+   "defId": "skeleton-trap",
+   "x": 13,
+   "y": 35,
+   "mode": "air"
+  },
+  {
+   "defId": "skeleton-trap",
+   "x": 35,
+   "y": 13,
+   "mode": "air"
+  },
+  {
+   "defId": "spell-factory",
+   "x": 39,
+   "y": 30
+  },
+  {
+   "defId": "spell-tower",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "defId": "spell-tower",
+   "x": 32,
+   "y": 10
+  },
+  {
+   "defId": "spring-trap",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "defId": "spring-trap",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "defId": "spring-trap",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "defId": "spring-trap",
+   "x": 4,
+   "y": 39
+  },
+  {
+   "defId": "spring-trap",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "defId": "spring-trap",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "defId": "spring-trap",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "defId": "spring-trap",
+   "x": 35,
+   "y": 37
+  },
+  {
+   "defId": "spring-trap",
+   "x": 37,
+   "y": 34
+  },
+  {
+   "defId": "super-wizard-tower",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "defId": "super-wizard-tower",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "defId": "tornado-trap",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "defId": "town-hall",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "defId": "wizard-tower",
+   "x": 22,
+   "y": 32
+  },
+  {
+   "defId": "wizard-tower",
+   "x": 31,
+   "y": 35
+  },
+  {
+   "defId": "workshop",
+   "x": 38,
+   "y": 20
+  },
+  {
+   "defId": "x-bow",
+   "x": 6,
+   "y": 31,
+   "mode": "ground"
+  },
+  {
+   "defId": "x-bow",
+   "x": 13,
+   "y": 32,
+   "mode": "ground"
+  },
+  {
+   "defId": "x-bow",
+   "x": 31,
+   "y": 6,
+   "mode": "ground"
+  },
+  {
+   "defId": "x-bow",
+   "x": 32,
+   "y": 13,
+   "mode": "ground"
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 33
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 34
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 36
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 37
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 39
+  },
+  {
+   "defId": "wall",
+   "x": 3,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 4,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 24
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 5,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 6,
+   "y": 24
+  },
+  {
+   "defId": "wall",
+   "x": 6,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 7,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 8,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 9,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 10,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 11,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 12,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 13,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 14,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 14,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 15,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 16,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 30
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 31
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 34
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 39
+  },
+  {
+   "defId": "wall",
+   "x": 17,
+   "y": 40
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 25
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 18,
+   "y": 39
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 37
+  },
+  {
+   "defId": "wall",
+   "x": 19,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 30
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 31
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 32
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 34
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 36
+  },
+  {
+   "defId": "wall",
+   "x": 20,
+   "y": 37
+  },
+  {
+   "defId": "wall",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 21,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 22,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 23,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "defId": "wall",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 24,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 25,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 9
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 28
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 30
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 31
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 32
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 33
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 34
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 36
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 37
+  },
+  {
+   "defId": "wall",
+   "x": 26,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 27,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 28,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 28,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 29,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 30,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 30,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 30,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 31,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 31,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 31,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 31,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 32,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 32,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 32,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 33,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 33,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 34,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 34,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 35,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 36,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 20
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 22
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 23
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 24
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 37,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 26
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 27
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 28
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 29
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 31
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 32
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 33
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 34
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 35
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 36
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 37
+  },
+  {
+   "defId": "wall",
+   "x": 38,
+   "y": 38
+  },
+  {
+   "defId": "wall",
+   "x": 39,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 39,
+   "y": 17
+  },
+  {
+   "defId": "wall",
+   "x": 39,
+   "y": 18
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 3
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 4
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 5
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 6
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 7
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 8
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 9
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 10
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 11
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 12
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 13
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 14
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 15
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 16
+  },
+  {
+   "defId": "wall",
+   "x": 40,
+   "y": 17
+  }
+ ],
+ "levels": {
+  "helper-hut@0,36": null,
+  "x-bow@6,31": 13,
+  "scattershot@9,28": 7,
+  "spring-trap@24,15": 13,
+  "ricochet-cannon@29,12": 4,
+  "scattershot@28,7": 7,
+  "x-bow@31,6": 13,
+  "dark-elixir-drill@36,0": 11,
+  "elixir-collector@0,32": 17,
+  "hidden-tesla@21,13": 17,
+  "seeking-air-mine@6,28": 8,
+  "seeking-air-mine@28,6": 8,
+  "gold-mine@31,0": 17,
+  "elixir-collector@0,28": 17,
+  "hidden-tesla@9,21": 17,
+  "builder-s-hut@12,16": 8,
+  "inferno-tower@17,12": 12,
+  "gold-mine@26,0": 17,
+  "mortar@6,19": 18,
+  "mortar@19,6": 18,
+  "elixir-collector@0,24": 17,
+  "bomb@5,20": 14,
+  "bomb@21,5": 14,
+  "army-camp@0,20": 14,
+  "army-camp@20,0": 14,
+  "air-defense@14,7": 16,
+  "giant-bomb@18,4": 12,
+  "multi-archer-tower@5,14": 4,
+  "bomb@19,1": 14,
+  "bomb@1,19": 14,
+  "air-bomb@4,16": 13,
+  "giant-bomb@11,8": 12,
+  "elixir-collector@5,10": null,
+  "gold-mine@9,4": 17,
+  "gold-mine@13,0": 17,
+  "elixir-collector@0,11": 17,
+  "air-bomb@6,8": 13,
+  "super-wizard-tower@5,5": 2,
+  "skeleton-trap@7,4": 5,
+  "gold-mine@7,0": 17,
+  "elixir-collector@0,6": 17,
+  "hero-hall@0,0": 12,
+  "gold-storage@24,41": 19,
+  "barracks@28,39": 19,
+  "dark-elixir-storage@39,26": 13,
+  "army-camp@20,40": 14,
+  "blacksmith@23,37": 10,
+  "archer-tower@27,35": 21,
+  "air-defense@35,27": 16,
+  "workshop@38,20": 9,
+  "gold-storage@17,41": 19,
+  "b-o-b-s-hut@27,31": null,
+  "gold-storage@14,41": 19,
+  "mortar@31,27": 18,
+  "elixir-storage@41,15": 19,
+  "super-wizard-tower@33,22": 2,
+  "wizard-tower@22,32": 17,
+  "mortar@23,29": 18,
+  "clan-castle@29,22": 14,
+  "dark-elixir-drill@10,41": 11,
+  "elixir-storage@41,10": 19,
+  "firespitter@14,36": null,
+  "seeking-air-mine@28,25": 8,
+  "giga-bomb@24,26": 4,
+  "dark-elixir-drill@6,41": 11,
+  "seeking-air-mine@13,36": 8,
+  "x-bow@13,32": 13,
+  "monolith@21,25": 5,
+  "revenge-tower@25,22": 2,
+  "x-bow@32,13": 13,
+  "elixir-storage@41,5": 19,
+  "gold-mine@3,41": 17,
+  "bomb-tower@35,10": 13,
+  "crafting-station@21,22": null,
+  "gold-storage@0,41": 19,
+  "multi-archer-tower@7,34": 4,
+  "seeking-air-mine@15,30": 8,
+  "giant-bomb@37,6": 12,
+  "seeking-air-mine@7,37": 8,
+  "spell-tower@10,32": 4,
+  "spell-tower@32,10": 4,
+  "multi-archer-tower@34,7": 4,
+  "gold-mine@41,0": 17,
+  "spring-trap@4,39": 13,
+  "multi-gear-tower@18,21": 3,
+  "builder-s-hut@15,21": 8,
+  "giant-bomb@15,18": 12,
+  "air-sweeper@16,16": 7,
+  "giant-bomb@18,15": 12,
+  "dark-barracks@40,37": 13,
+  "pet-house@37,39": 12,
+  "laboratory@33,39": 16,
+  "dark-spell-factory@39,33": 8,
+  "spell-factory@39,30": 9,
+  "spring-trap@35,37": 13,
+  "spring-trap@37,34": null,
+  "builder-s-hut@34,35": 8,
+  "elixir-storage@34,32": 19,
+  "hidden-tesla@34,30": 17,
+  "air-bomb@30,34": 13,
+  "archer-tower@30,31": 21,
+  "air-defense@27,27": 16,
+  "inferno-tower@35,18": 12,
+  "seeking-air-mine@36,13": 8,
+  "bomb-tower@10,35": 13,
+  "firespitter@21,19": 3,
+  "ricochet-cannon@12,29": 4,
+  "seeking-air-mine@36,6": 8,
+  "seeking-air-mine@23,18": 8,
+  "inferno-tower@7,29": 12,
+  "air-sweeper@21,16": 7,
+  "hidden-tesla@13,21": 17,
+  "hidden-tesla@21,9": 17,
+  "town-hall@12,12": 18,
+  "giant-bomb@4,18": 12,
+  "air-defense@9,14": 16,
+  "builder-s-hut@10,10": 8,
+  "ricochet-cannon@14,4": 4,
+  "tornado-trap@9,9": 3,
+  "elixir-collector@0,16": 17,
+  "air-bomb@9,8": 13,
+  "air-bomb@27,34": 13,
+  "air-bomb@34,27": 13,
+  "skeleton-trap@35,13": 5,
+  "builder-s-hut@24,20": null,
+  "army-camp@40,40": 1,
+  "giant-bomb@12,10": 12,
+  "spring-trap@13,9": 13,
+  "air-bomb@5,13": 13,
+  "spring-trap@4,8": 13,
+  "air-bomb@13,4": 13,
+  "skeleton-trap@13,35": 5,
+  "bomb@15,16": 14,
+  "spring-trap@4,5": 13,
+  "bomb@4,10": 14,
+  "bomb@5,4": 14,
+  "giant-bomb@10,12": 12,
+  "wizard-tower@31,35": 17,
+  "bomb@16,15": 14,
+  "skeleton-trap@4,7": 5,
+  "spring-trap@4,6": 13,
+  "spring-trap@6,4": 13
+ },
+ "source": {
+  "kind": "nulls-clash layout editor, read by screenshots and taps (no save)",
+  "workdir": "work/slot2n"
+ }
+}

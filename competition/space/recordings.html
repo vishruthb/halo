@@ -1,0 +1,83 @@
+    .intro .hero-raid { background: transparent; box-shadow: none; padding: 0 }
+    .hero-raid video { display: block; width: 100%; aspect-ratio: 854 / 394; background: var(--ink); border-radius: 20px; box-shadow: 0 8px 20px rgba(17,17,17,.12) }
+    @media (min-width: 851px) {
+      .intro { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: clamp(24px, 3vw, 40px) }
+      .intro h1 { font-size: min(3.85vw, 48px) }
+    }
+    .recordings { padding-block: 48px; border-top: 1px solid var(--rule) }
+    .recordings > p { margin-top: 12px; color: var(--muted); max-width: 77ch }
+    .raid-heading, .raid-name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px }
+    .raid-heading button { flex: none; background: var(--accent); border-color: var(--accent); padding: 8px 20px; font-weight: 600; min-width: 126px }
+    .raid-heading button:hover { border-color: var(--ink) }
+    .raid-name { margin: 0 0 12px; align-items: baseline }
+    .raid-name span { font-size: 15px; color: var(--muted) }
+    .raid-name b { font-size: 20px; font-weight: 650; color: var(--ink); letter-spacing: -.03em; margin-right: 8px }
+    .raid-name .winner { background: var(--accent); padding: 2px 6px; border-radius: 5px }
+    .recordings .sample-note { font-size: 15px; margin-top: 18px; max-width: none }
+    .viewer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px }
+    .viewer video { display: block; width: 100%; aspect-ratio: 854 / 394; background: var(--ink); border-radius: 16px; box-shadow: 0 8px 20px rgba(17,17,17,.12) }
+    @media (max-width: 850px) {
+      .intro h1 { font-size: min(9.2vw, 55px) }
+      .intro .hero-raid { width: 96vw; justify-self: center }
+      .hero-raid video { border-radius: 12px }
+      .viewer { grid-template-columns: minmax(0,1fr) }
+      .recordings { padding-block: 32px }
+      .raid-heading { gap: 16px }
+      .raid-name span { font-size: 14px }
+      .raid-name b { font-size: 17px }
+    }
+<!-- clips -->
+      <figure class="hero-raid">
+        <video muted playsinline controls loop preload="metadata" poster="media/2.jpg" src="media/2.mp4" aria-label="Super Yeti raid with a simple troop drop"></video>
+      </figure>
+<!-- clips -->
+    <section class="recordings" id="raids" aria-labelledby="raids-title">
+      <div class="raid-heading">
+        <h2 id="raids-title">Side-by-side comparison</h2>
+        <button type="button" id="play-both">Play both</button>
+      </div>
+      <p>Both models attacked the same base. Base Inkling built its own army. Clashling Alpha chose one of three armies and earned a star for destroying the Town Hall and another for reaching 50% destruction.</p>
+      <div class="viewer">
+        <div>
+          <div class="raid-name"><h3>Base Inkling</h3><span><b>0 stars</b>45% destruction</span></div>
+          <video controls muted playsinline preload="metadata" aria-label="Base Inkling raid with its own army" poster="media/6.jpg" src="media/6.mp4"></video>
+        </div>
+        <div>
+          <div class="raid-name"><h3>Clashling Alpha</h3><span><b class="winner">2 stars</b>50% destruction</span></div>
+          <video controls muted playsinline preload="metadata" aria-label="Clashling Alpha raid with the army menu" poster="media/1.jpg" src="media/1.mp4"></video>
+        </div>
+      </div>
+      <p class="sample-note">Each video shows one emulator run. Clashling Alpha averaged 1.5 stars over two runs. In a separate run with the same army menu, Base Inkling earned 1 star.</p>
+    </section>
+    <script>
+      const heroRaid = document.querySelector(".hero-raid video");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        heroRaid.play().catch(() => {});
+      }
+      const clips = Array.from(document.querySelectorAll("#raids video"));
+      const toggle = document.getElementById("play-both");
+      function updatePlayback() {
+        toggle.textContent = clips.some(v => !v.paused) ? "Pause both"
+          : clips.some(v => v.ended) ? "Replay both" : "Play both";
+      }
+      for (const video of clips) {
+        for (const event of ["play", "pause", "ended"]) video.addEventListener(event, updatePlayback);
+      }
+      toggle.addEventListener("click", async () => {
+        if (clips.some(video => !video.paused)) {
+          clips.forEach(video => video.pause());
+          return;
+        }
+        const time = clips.some(video => video.ended) ? 0 : Math.min(...clips.map(video => video.currentTime));
+        heroRaid.pause();
+        try {
+          await Promise.all(clips.map(video => {
+            video.currentTime = time;
+            return video.play();
+          }));
+        } catch {
+          clips.forEach(video => video.pause());
+          toggle.textContent = "Retry both";
+        }
+      });
+    </script>
